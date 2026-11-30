@@ -380,6 +380,34 @@ button.card{font:inherit;color:inherit;width:100%}
 .calm-av{display:inline-grid;place-items:center;border-radius:50%;background:var(--primary);color:#fff;font-weight:700}
 .pill.now{background:#E2ECF7;color:#142C50}
 .kicker:not(.me):not(.ac):not(.st){color:var(--primary)}
+/* v10 */
+.content.reg{padding-top:22px;gap:12px}
+.motto{display:grid;gap:10px;margin:8px 0 6px}
+.motto h1{font-size:1.5rem;line-height:1.2;margin:0;font-weight:650;text-wrap:balance}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mlist li{display:flex;gap:8px;align-items:flex-start;font-size:.9rem}
+.mlist li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#FF9F43}
+.mlist b{font-weight:600}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:8px}
+.gbtn .g{font-weight:800;color:#4285F4}
+.gradec{grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;cursor:pointer}
+.gradec .gem{font-size:1.6rem;line-height:1}
+.gradec .rad{width:20px;height:20px;border-radius:50%;border:2px solid var(--line)}
+.gradec.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+.gradec.on .rad{border-color:var(--primary);background:radial-gradient(var(--primary) 45%,transparent 50%)}
+.opts.wrap{display:flex;flex-wrap:wrap;gap:6px}
+.opts.wrap button{padding:9px 12px;border-radius:999px;font-size:.85rem}
+.me4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.me4c{display:grid;gap:6px;align-content:start;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;min-height:84px;cursor:pointer}
+.me4c b{font-size:.85rem}
+.me4c.on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary) inset}
+.me4c.k-can b{color:#1E7F5C}.me4c.k-like b{color:#D9681B}.me4c.k-cant b,.me4c.k-dis b{color:var(--muted)}
+.me4t{display:flex;flex-wrap:wrap;gap:4px}
+.lvlrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.lvlrow:last-child{border-bottom:0}
+.seg.mini2{display:grid;grid-template-columns:1fr 1fr;width:84px;flex:none}
+.seg.mini2 button{padding:6px 0}
+.letter{background:var(--bg);border-radius:10px;padding:10px}
 </style>
 </head>
 <body>
@@ -561,7 +589,7 @@ const STAGES=["Pažinti save","Išbandyti veiklas","Apmąstyti patirtį","Tyrin�
 
 /* ---------- state ---------- */
 function zero(){return Object.fromEntries(AREAS.map(a=>[a,0]));}
-function fresh(){return {screen:"welcome",params:{},name:"",email:"",schoolId:"",schoolQuery:"",grade:"10",privacy:false,
+function fresh(){return {screen:"register",params:{},name:"",email:"",schoolId:"",schoolQuery:"",grade:"10",privacy:false,
   about:"",aboutDone:false,score:zero(),strengths:[],strengthState:{},chatAreas:[],
   aiConsent:null,chat:[],typing:false,
   filter:"Tinka tau",sfilter:"Tinka tau",saved:[],savedStudies:[],tried:[],reflections:{},booking:null,
@@ -1352,8 +1380,8 @@ VW.plan=()=>{if(!S.goal)return VW.goal();const s=STEPS[S.step-1];const parts=ste
  '</div>'+tabbar();};
 
 /* sritys */
-function fieldScore(f){const n=norm(S.about||"");const ev=evidenceOf(S.about||"");let s=(S.score[f.area]||0)*10;f.kw.forEach(k=>{if(ev.pos[f.area].some(w=>w.indexOf(k)===0))s+=4;});if(new Set(ev.neg[f.area]).size)s-=20;(S.game||[]).forEach(x=>{if(x&&x.f===f.id)s+=6;});return s;}
-function suggestFields(){const has=S.aboutDone&&ranked(S.score).length;
+function fieldScoreV7(f){const n=norm(S.about||"");const ev=evidenceOf(S.about||"");let s=(S.score[f.area]||0)*10;f.kw.forEach(k=>{if(ev.pos[f.area].some(w=>w.indexOf(k)===0))s+=4;});if(new Set(ev.neg[f.area]).size)s-=20;(S.game||[]).forEach(x=>{if(x&&x.f===f.id)s+=6;});return s;}
+function suggestFieldsV7(){const has=S.aboutDone&&ranked(S.score).length;
  if(!has){const g=gameTop();if(g.length)return g.slice(0,3).map(x=>({f:x.f,why:"Žaidime šią kryptį rinkaisi "+x.n+" kart."}));return ["med","it","vers"].map(id=>({f:FB(id),why:"Viena populiariausių krypčių tarp mokinių."}));}
  const arr=FIELDS.map((f,i)=>({f,s:fieldScore(f)-i*0.01})).sort((a,b)=>b.s-a.s);const out=[],used=[];
  arr.forEach(x=>{if(out.length<3&&x.s>0&&!used.includes(x.f.area)){out.push(x);used.push(x.f.area);}});
@@ -1488,7 +1516,7 @@ VW.admplan=()=>{const list=S.savedStudies.map(studyById);const dates=BASE_EVENTS
  ex+'</div>'+tabbar();};
 
 /* pradžia */
-function nextAction(){
+function nextActionV7(){
  if(!S.field)return ["Išbandyk pirmą sritį","Pasirink sritį ir iškart gausi pirmą trumpą užduotį.","Pasirinkti sritį","fpick"];
  if(!S.goal&&!doneFieldTasks())return ["Atlik pirmą užduotį","Užtruks apie 2 minutes.","Pradėti užduotį","@startFT"];
  if(!S.goal)return ["Laikas didžiajam tikslui","Pirmoji užduotis atlikta! Dabar išsikelk tikslą su data, ir sudėliosiu planą.","Išsikelti tikslą","mini"];
@@ -1609,6 +1637,179 @@ function trNode(root){if(S.lang!=="en"||!root)return;const w=document.createTree
 const PAT=[[/^(\d+) iš (\d+)$/,"$1 of $2"],[/^liko (\d+) (diena|dienos|dienų)$/,"$1 days left"],[/^Tinka (\d+)%$/,"Match $1%"],[/^Labas, (.+)$/,"Hi, $1"],[/^(\d+) \/ (\d+)$/,"$1 / $2"],[/^Rinkaisi: (.+)$/,"You chose: $1"],[/^(\d+) iš 10$/,"$1 of 10"],[/^\+(\d+) ✦$/,"+$1 ✦"],[/^(\d+) klasė$/,"Grade $1"],[/^(\d+) klasė · (.+)$/,(m,a,b)=>"Grade "+a+" · "+(EN[b]||b)],[/^Kitas laiptelis: (.+)$/,(m,a)=>"Next step: "+(EN[a]||a)],[/^Kita užduotis – (.+)$/,(m,a)=>"Next task – "+({"rytoj":"tomorrow","po 2 dienų":"in 2 days","kitą savaitę":"next week"}[a]||a)],[/^Stepas: (.+)$/,(m,a)=>"Stepas: "+(EN[a]||a)],[/^Naujas ženkliukas: (.+)$/,(m,a)=>"New badge: "+a.split(", ").map(x=>EN[x]||x).join(", ")],[/^Užduotis pagal sritį · lengva, \+(\d+) ✦$/,"Field task · easy, +$1 ✦"],[/^Užduotis pagal sritį · vidutinė, \+(\d+) ✦$/,"Field task · medium, +$1 ✦"],[/^Užduotis pagal sritį · sunki, \+(\d+) ✦$/,"Field task · hard, +$1 ✦"],[/^Tinka (\d+)% · (.+)$/,"Match $1% · $2"],[/^(\d+) iš (\d+) laiptelių · liko (\d+) (diena|dienos|dienų)$/,"$1 of $2 steps · $3 days left"],[/^(\d+) iš (\d+) · liko (\d+) (diena|dienos|dienų)$/,"$1 of $2 · $3 days left"],[/^Prieš (\d+) d\.$/,"$1 days ago"],[/^(\d+) sav\.$/,"Wk $1"]];
 function trPat(k){for(const [r,t] of PAT)if(r.test(k))return k.replace(r,t);return null;}
 
+/* ===================== v10: medis (šaknis → 10/11/12 šakos → kamienas) ===================== */
+ICON.user='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+TABS.length=0;TABS.push(["home","Pradžia",ICON.home],["plan","Mano kelias",ICON.compass],["chat","Stepas",ICON.chat],["folio","Aplankas",ICON.folder],["profile","Profilis",ICON.user]);
+Object.assign(TAB_OF,{studies:"plan",study:"plan",inst:"plan",pinst:"plan",specs:"plan",spec:"plan",calendar:"plan",progress:"plan",about:"plan",results:"plan",fpick:"plan",field:"plan",voices:"plan",goal:"plan",goalClar:"plan",exams:"plan",subjects:"plan",admplan:"plan",
+ folio:"folio",folioAdd:"folio",cv:"folio",profile:"profile",plans:"profile",notifs:"home",shop:"home",ftask:"home",quick:"home",friends:"home",week:"plan"});
+
+/* šakos */
+const BR=[{g:"10",e:"🌱",name:"Atrask",goal:"pasirinkti dalykus 11–12 klasei"},{g:"11",e:"🌿",name:"Išbandyk",goal:"pasirinkti brandos egzaminus"},{g:"12",e:"🌳",name:"Studijuok",goal:"įstoti į studijas"}];
+const GOALBODY={1:"pasirinkti dalykus 11–12 klasei",2:"pasirinkti brandos egzaminus",3:"išsirinkti studijas ir pateikti prašymą",4:"susirasti būstą ir pasiruošti pirmam semestrui"};
+STEPS[0].goal="Iki 2027 m. gegužės 20 d. pasirinkti dalykus 11–12 klasei";
+STEPS[0].parts=[["a1","Papasakok apie save","Moku, dar nemoku, patinka, nepatinka"],["a2","Išsirink sritį ir ją išbandyk","3 Stepo pasiūlytos sritys ir užduotys"],["a3","Pasirink dalykus 11–12 klasei","A ar B kursas pagal kryptį"]];
+STEPS[1].goal="Iki 2027 m. vasario 1 d. pasirinkti brandos egzaminus";
+STEPS[1].parts=[["b1","Išbandyk veiklą gyvai","Šešėliavimas, savanorystė, LJA, atvirų durų diena"],["b2","Pasikalbėk su specialistu","Stepas pasiūlys, su kuo"],["b3","Pasirink brandos egzaminus","Pagal kryptį ir studijų reikalavimus"]];
+STEPS[2].name="Studijuok";STEPS[2].sub="Studijos, stojimas ir CV";
+STEPS[2].goal="Iki 2027 m. birželio 30 d. išsirinkti studijas ir pateikti prašymą";STEPS[2].date="2027-06-30";
+STEPS[2].parts=[["c1","Palygink studijų programas","Išsaugok bent 2 programas"],["c2","Sudaryk stojimo planą","Iki 9 programų eilės tvarka"],["c3","Paruošk CV ir motyvacinį laišką","Iš patirties aplanko"]];
+const stepOfGrade=g=>({"10":1,"11":2,"12":3})[g]||1;
+
+/* ---------- ŠAKNIS: registracija ---------- */
+VW.register=()=>'<div class="content reg">'+
+ '<div class="row" style="justify-content:space-between;align-items:center"><div class="brand" style="flex:1">'+ICON.logo+' Future Step</div><button class="chip" type="button" data-act="lang" style="flex:none">'+(S.lang==="en"?"LT":"EN")+'</button></div>'+
+ '<div class="motto"><h1>Nuo „kas man įdomu?“ iki pirmos dienos naujame mieste</h1>'+
+ '<ul class="mlist"><li><b>Sprendimą priimi tu.</b></li><li><b>„Nežinau“ – geras atsakymas.</b></li><li><b>Pažymiai – tik maža dalis.</b></li><li><b>Čia saugu klysti, kiekvienas eina savo tempu.</b></li></ul></div>'+
+ '<label class="field" for="f-name">Vardas arba slapyvardis<input id="f-name" value="'+esc(S.name)+'" autocomplete="nickname" placeholder="pvz., Ieva"></label>'+
+ '<label class="field" for="f-email">El. paštas<input id="f-email" type="email" value="'+esc(S.email)+'" autocomplete="email" placeholder="vardas@pastas.lt"></label>'+
+ '<label class="field" for="f-pass">Slaptažodis<input id="f-pass" type="password" autocomplete="new-password" placeholder="Bent 8 simboliai"></label>'+
+ '<button class="btn" type="button" data-act="reg1">Registruotis</button>'+
+ '<button class="btn ghost gbtn" type="button" data-act="google"><span class="g">G</span> Tęsti su Google</button>'+
+ '<p class="muted small" style="margin:0;text-align:center">Registruotis gali mokiniai nuo 14 metų.</p>'+
+ '<div class="row" style="justify-content:center;gap:16px"><button class="btn text" type="button" data-act="login" style="width:auto">Jau turiu paskyrą</button><button class="btn text" type="button" data-act="specLogin" style="width:auto;color:var(--muted);font-weight:500">Esu karjeros specialistas</button></div></div>';
+VW.welcome=()=>VW.register();
+
+/* mokykla ir klasė */
+VW.setup=()=>header("Mokykla ir klasė","register")+'<div class="content">'+schoolPicker()+
+ '<p class="section-title" style="margin:4px 0 0">Kurioje klasėje esi?</p>'+
+ BR.map(b=>'<button class="card gradec'+(S.grade===b.g?" on":"")+'" type="button" data-grade="'+b.g+'" role="radio" aria-checked="'+(S.grade===b.g)+'"><span class="gem">'+b.e+'</span><span><b>'+b.g+' klasė · '+b.name+'</b><span class="muted small" style="display:block">Tikslas: '+b.goal+'</span></span><span class="rad"></span></button>').join("")+
+ '<label class="check" for="f-priv"><input id="f-priv" type="checkbox"'+(S.privacy?" checked":"")+'><span>Susipažinau su <a href="#" class="link" data-act="policy">privatumo politika</a>.</span></label>'+
+ '<button class="btn" type="button" data-act="reg2">Toliau</button></div>';
+
+/* ---------- mini testas (pagal klasę) ---------- */
+const AFTER=["Sportas","Būrelis","Muzika ar menas","Kompiuteris ir žaidimai","Darbas","Savanorystė","Nieko ypatingo"];
+const STUDYT=["Iki 1 val.","1–2 val.","Daugiau nei 2 val."];
+const KNOW=["Visai nežinau","Turiu kelias idėjas","Žinau kryptį"];
+const TRIED=["Būrelis","Savanorystė","Šešėliavimas","LJA ar projektas","Atvirų durų diena","Dar nieko"];
+function optsMulti(key,arr,sel,attr){return '<div class="opts wrap" role="group">'+arr.map(o=>{const on=sel.includes(o);return '<button type="button" aria-pressed="'+on+'" class="'+(on?"on":"")+'" data-'+(attr||"mq")+'="'+(attr?esc(o):key)+'"'+(attr?'':' data-v="'+esc(o)+'"')+'>'+o+'</button>';}).join("")+'</div>';}
+function optsOne(key,arr){return '<div class="opts wrap" role="radiogroup">'+arr.map(o=>'<button type="button" role="radio" aria-checked="'+(S.mini[key]===o)+'" class="'+(S.mini[key]===o?"on":"")+'" data-q="'+key+'" data-v="'+esc(o)+'">'+o+'</button>').join("")+'</div>';}
+VW.mini=()=>{const g=S.grade;const m=S.mini;m.after=m.after||[];m.tried=m.tried||[];
+ return header("Papasakok apie save",S.started?"home":"setup")+'<div class="content">'+
+ '<div class="hello" style="grid-template-columns:52px 1fr"><span>'+mascot(52,true)+'</span><div class="bubble"><p class="small">Keli greiti klausimai – pagal juos sudėliosiu tavo kelią.</p></div></div>'+
+ '<div class="field"><span>Ką veiki po pamokų?</span>'+optsMulti("after",AFTER,m.after)+'</div>'+
+ '<div class="field"><span>Kiek laiko per dieną skiri mokymuisi namuose?</span>'+optsOne("study",STUDYT)+'</div>'+
+ '<div class="field"><span>Ar žinai, ką norėtum veikti po mokyklos?</span>'+optsOne("know",KNOW)+'</div>'+
+ (g!=="10"?'<div class="field"><span>Kokius dalykus pasirinkai 11–12 klasei?</span>'+optsMulti("",SUBJECTS,S.subjects,"msubj")+'</div>':'')+
+ (g==="12"?'<div class="field"><span>Kokius brandos egzaminus laikysi?</span>'+optsMulti("",EXAMS,S.exams,"mexam")+'</div>':'')+
+ (g!=="10"?'<div class="field"><span>Ką jau išbandei?</span>'+optsMulti("tried",TRIED,m.tried)+'</div>':'')+
+ '<div class="field"><span>Kiek laiko galėsi skirti Future Step?</span><div class="opts wrap" role="radiogroup">'+TEMPOS.map(t=>'<button type="button" role="radio" aria-checked="'+(S.tempo===t[0])+'" class="'+(S.tempo===t[0]?"on":"")+'" data-tempo="'+t[0]+'">'+t[1]+'</button>').join("")+'</div></div>'+
+ '<button class="btn" type="button" data-act="miniDone">Toliau</button></div>';};
+const noExp=()=>!(S.mini.tried||[]).filter(x=>x!=="Dar nieko").length;
+function startWhyFor(g){if(g==="11")return noExp()?"Dar nieko neišbandei, todėl pirmiausia gausi kelias lengvas „Atrask“ užduotis. Tada – veiklos gyvai ir egzaminai.":"Dalykus jau pasirinkai ir šį tą išbandei, todėl pradedame nuo „Išbandyk“: veiklos gyvai ir egzaminai.";
+ return noExp()?"Patirties dar mažai, todėl įjungiau greitąjį režimą: 2–3 savaitės intensyvių užduočių, tada – studijos.":"Dalykai ir egzaminai jau žinomi, todėl daugiausia dėmesio – studijoms, CV ir įsikūrimui.";}
+const _startV7=VW.start;
+VW.start=()=>_startV7().replace(/Prisijungei vėliau\? Per 2 savaites greitai pažinsi save ir išbandysi vieną kryptį, o tada iškart tęsi laiptelį/,"2–3 savaitės intensyvių 10 ir 11 klasės užduočių, o tada iškart tęsi laiptelį");
+
+/* ---------- didysis tikslas ir jo tikslinimas ---------- */
+const _goalV7=VW.goal;
+VW.goal=()=>_goalV7().replace('data-go="start" aria-label="Atgal"','data-go="'+(S.step===1?"mini":"start")+'" aria-label="Atgal"');
+const WHY={1:["Kad žinočiau, ką rinktis 11 klasėje","Kad nesirinkčiau atsitiktinai","Kad sprendimą priimčiau pats"],2:["Kad laikyčiau tik reikalingus egzaminus","Kad spėčiau pasiruošti","Kad žinočiau, į ką stoti"],3:["Kad įstočiau ten, kur noriu","Kad nepraleisčiau terminų","Kad turėčiau atsarginį planą"],4:["Kad rugsėjis nebūtų chaosas","Kad greitai rasčiau draugų"]};
+VW.goalClar=()=>{const s=STEPS[S.step-1];const b=S.goalBase||{text:s.goal,date:s.date};
+ return header("Patikslinkime tikslą","goal")+'<div class="content">'+
+ '<div class="hello" style="grid-template-columns:52px 1fr"><span>'+mascot(52,true)+'</span><div class="bubble"><p class="small">'+(b.vague?'„'+esc(b.text)+'“ – gera pradžia, bet dar per bendra. Patikslinkime.':'Geras tikslas! Dar du klausimai, kad jis būtų tikrai <b>tavo</b>.')+'</p></div></div>'+
+ '<div class="card goalc k-'+s.k+'"><p style="margin:0;font-weight:600">'+esc(b.text)+'</p></div>'+
+ (b.vague?'<label class="field" for="gc-what">Ką konkrečiai turėsi žinoti ar padaryti?<input id="gc-what" placeholder="pvz., žinoti 2–3 man tinkančias kryptis"></label>':'')+
+ '<div class="field"><span>Kam tau to reikia?</span><div class="opts wrap">'+(WHY[S.step]||[]).map(w=>'<button type="button" class="'+(S.goalWhy===w?"on":"")+'" data-why="'+esc(w)+'">'+w+'</button>').join("")+'</div><input id="gc-why" placeholder="Arba savais žodžiais" value="'+esc(S.goalWhy&&!(WHY[S.step]||[]).includes(S.goalWhy)?S.goalWhy:"")+'"></div>'+
+ '<label class="field" for="gc-date">Iki kada?<input id="gc-date" type="date" min="'+TODAY+'" value="'+(b.date||s.date)+'"></label>'+
+ '<button class="btn" type="button" data-act="clarify2">Patvirtinti tikslą</button></div>';};
+function afterTour(){return S.step<=2&&!S.gameDone&&!doneFieldTasks()?"quick":"home";}
+
+/* ---------- pirma užduotis: 60 s žaidimas ---------- */
+VW.quick=()=>header("Pirma užduotis",null)+'<div class="content">'+
+ '<div class="hello" style="grid-template-columns:56px 1fr"><span>'+mascot(56,true)+'</span><div class="bubble"><p class="small"><b>Lengva pradžia:</b> 10 greitų pasirinkimų per 60 sekundžių. Gausi 50 ✦ ir 3 sritis, kurias verta išbandyti.</p></div></div>'+
+ '<div class="gprev">'+GAME.slice(0,2).map(g=>'<div><b>'+g[0]+'</b><span>'+g[1][0]+'</span><span>'+g[2][0]+'</span></div>').join("")+'</div>'+
+ '<button class="btn" type="button" data-act="startGame">Žaisti</button>'+
+ '<button class="btn text" type="button" data-go="fpick">Praleisti – sritį pasirinksiu pats</button></div>';
+const _gameV9=VW.game;VW.game=()=>_gameV9().replace('data-go="welcome"','data-go="'+(S.started?"quick":"register")+'"');
+
+/* ---------- Apie mane: 4 stulpeliai ---------- */
+const ME4=[["can","Moku"],["cant","Dar nemoku"],["like","Patinka"],["dis","Nepatinka"]];
+const ME4OPP={can:"cant",cant:"can",like:"dis",dis:"like"};
+const ME4BANK=["Matematika","Biologija","Chemija","Fizika","Istorija","Užsienio kalbos","Rašyti","Piešti","Programuoti","Konstruoti","Kalbėti prieš auditoriją","Padėti kitiems","Organizuoti","Sportuoti","Gaminti maistą","Rūpintis gyvūnais","Skaičiuoti pinigus","Filmuoti ir montuoti","Muzika","Ginčytis ir argumentuoti"];
+const me4=()=>S.me4||(S.me4={can:[],cant:[],like:[],dis:[]});
+const me4n=()=>{const m=me4();return m.can.length+m.cant.length+m.like.length+m.dis.length;};
+VW.about=()=>{const m=me4();const col=S.me4col||"can";const n=me4n();
+ return header("Apie mane",S.aboutDone?"results":"home")+'<div class="content">'+
+ '<p class="muted small" style="margin:0">Pasirink stulpelį ir spausk, kas tinka. Gali pridėti ir savo. Nėra teisingų atsakymų.</p>'+
+ '<div class="me4">'+ME4.map(c=>'<button type="button" class="me4c k-'+c[0]+(col===c[0]?" on":"")+'" data-col="'+c[0]+'" aria-pressed="'+(col===c[0])+'"><b>'+c[1]+' <span class="muted small">'+m[c[0]].length+'</span></b><span class="me4t">'+(m[c[0]].length?m[c[0]].map(v=>'<span class="tag">'+esc(v)+'</span>').join(""):'<span class="muted small">Tuščia</span>')+'</span></button>').join("")+'</div>'+
+ '<p class="section-title" style="margin:2px 0 0">Pridėti į „'+ME4.find(c=>c[0]===col)[1]+'“</p>'+
+ '<div class="opts wrap">'+ME4BANK.concat(m[col].filter(v=>!ME4BANK.includes(v))).map(v=>{const on=m[col].includes(v);return '<button type="button" class="'+(on?"on":"")+'" aria-pressed="'+on+'" data-chipv="'+esc(v)+'">'+v+'</button>';}).join("")+'</div>'+
+ '<div class="row" style="gap:8px"><label for="me4-in" style="position:absolute;left:-9999px">Savo variantas</label><input id="me4-in" placeholder="Savo variantas" style="flex:1"><button class="btn ghost" type="button" data-act="me4Add" style="width:auto;flex:none">Pridėti</button></div>'+
+ '<button class="btn" type="button" data-act="analyze4"'+(n>=3?"":" disabled")+'>'+(n>=3?"Ką apie mane supranti?":"Pažymėk bent 3 dalykus")+'</button>'+
+ '</div>'+tabbar();};
+function me4Text(){const m=me4();const L=[];m.can.forEach(v=>L.push("Man sekasi "+v.toLowerCase()+"."));m.like.forEach(v=>L.push("Man patinka "+v.toLowerCase()+"."));m.dis.forEach(v=>L.push("Man nepatinka "+v.toLowerCase()+"."));m.cant.forEach(v=>L.push("Man nesiseka "+v.toLowerCase()+"."));return L.join(" ");}
+function areasOf(t){const sc=detectAreas(t);return AREAS.filter(a=>sc[a]>0);}
+function repeats(){const m=me4();const src={};AREAS.forEach(a=>src[a]=[]);
+ m.can.forEach(v=>areasOf("Man sekasi "+v).forEach(a=>src[a].push("moki: "+v.toLowerCase())));
+ m.like.forEach(v=>areasOf("Man patinka "+v).forEach(a=>src[a].push("patinka: "+v.toLowerCase())));
+ (S.mini.after||[]).forEach(v=>areasOf("Man patinka "+v).forEach(a=>src[a].push("po pamokų: "+v.toLowerCase())));
+ const gc={};(S.game||[]).forEach(x=>{if(x){const a=FB(x.f).area;gc[a]=(gc[a]||0)+1;}});Object.keys(gc).forEach(a=>src[a].push("žaidime: "+gc[a]+" kart."));
+ return AREAS.map(a=>({a,s:src[a]})).filter(x=>x.s.length>=2).sort((x,y)=>y.s.length-x.s.length);}
+const _resultsV7=VW.results;
+VW.results=()=>{const m=me4();const both=m.can.filter(v=>m.like.includes(v));const nope=m.dis.filter(v=>m.cant.includes(v));const rp=repeats();
+ const card='<div class="card"><h3>Kas pasikartoja</h3>'+
+  (both.length?'<p class="small" style="margin:0"><b>Ir moki, ir patinka:</b> '+both.map(v=>v.toLowerCase()).join(", ")+'</p>':'')+
+  (rp.length?rp.slice(0,3).map(x=>'<p class="small" style="margin:0"><b>'+x.a+'</b> – '+x.s.join(", ")+'</p>').join(""):'<p class="empty">Dar mažai pasikartojimų. Pažymėk daugiau arba sužaisk žaidimą.</p>')+
+  (nope.length?'<p class="small" style="margin:0;color:var(--muted)"><b>Nepatinka ir nesiseka:</b> '+nope.map(v=>v.toLowerCase()).join(", ")+' – su tuo susijusių sričių nesiūlysiu.</p>':'')+'</div>';
+ return _resultsV7().replace(/<p class="quote"[\s\S]*?<\/p>/,'').replace('<div class="content">','<div class="content">'+card).replace('data-go="about">Redaguoti','data-go="about">Keisti atsakymus');};
+
+/* ---------- sritys: 11 kl. pagal dalykus ---------- */
+FB("teis").kw.push("argument","ginc","auditorij","istorij","skait","knyg","rasy");FB("psi").kw.push("padet","draug");
+function subjMatch(f){return S.grade!=="10"?(SUBJ_BY[f.id]||[]).filter(x=>S.subjects.includes(x)):[];}
+const subjShort=s=>s.replace(" (išplėstinis kursas)","").toLowerCase();
+function fieldEv(f){let p=0,n=0;clauses(S.about||"").forEach(c=>{const w=c.split(/\s+/).filter(Boolean);const neg=w.some(x=>NEGW.test(x)||/^ne(kenc|meg|patin|sisek|idom|mok|kest)/.test(x));const h=w.filter(x=>f.kw.some(k=>x.indexOf(k)===0)).length;if(neg)n+=h;else p+=h;});return {p,n};}
+function gamePicks(f){return (S.game||[]).filter(x=>x&&x.f===f.id).length;}
+function fieldScore(f){const e=fieldEv(f);return (S.score[f.area]||0)+e.p*8-e.n*12+gamePicks(f)*6+subjMatch(f).length*5;}
+function me4Hits(f){const m=me4();return m.can.concat(m.like.filter(v=>!m.can.includes(v))).filter(v=>norm(v).split(/\s+/).some(w=>f.kw.some(k=>w.indexOf(k)===0)));}
+function suggestFields(){
+ const hasAbout=S.aboutDone&&S.about,hasSubj=S.grade!=="10"&&S.subjects.length;
+ if(!hasAbout&&!hasSubj)return suggestFieldsV7();
+ const arr=FIELDS.map((f,i)=>({f,s:fieldScore(f)-i*0.01,e:fieldEv(f),sm:subjMatch(f).length,g:gamePicks(f)})).sort((a,b)=>b.s-a.s);const out=[],per={};
+ const bad=x=>x.e.n&&!x.e.p;
+ arr.forEach(x=>{if(out.length<3&&x.s>=4.9&&(x.e.p||x.sm||x.g)&&!bad(x)&&(per[x.f.area]||0)<2){out.push(x);per[x.f.area]=(per[x.f.area]||0)+1;}});
+ const rel=[];out.forEach(o=>(o.f.rel||[]).forEach(r=>{const x=arr.find(y=>y.f.id===r);if(x&&!out.includes(x)&&!rel.includes(x)&&!bad(x)){x.rel=o;rel.push(x);}}));
+ rel.forEach(x=>{if(out.length<3)out.push(x);});
+ ["med","it","vers","psi","diz","inz"].forEach(id=>{const x=arr.find(y=>y.f.id===id);if(out.length<3&&!out.includes(x)&&!bad(x))out.push(x);});
+ return out.map(x=>{const f=x.f,h=me4Hits(f),sm=subjMatch(f),g=gamePicks(f);
+  const why=h.length?"Nes pažymėjai: "+h.map(v=>v.toLowerCase()).join(", ")+".":sm.length?"Atitinka tavo dalykus: "+sm.map(subjShort).join(", ")+".":x.e.p?"Tinka pagal tavo aprašymą.":x.rel&&out.indexOf(x)>0?"Panaši į sritį „"+lcF(x.rel.f)+"“.":g?"Žaidime rinkaisi "+g+" kart.":"Verta išbandyti dėl įvairovės.";
+  return {f,why};});}
+const _fpickV7=VW.fpick;
+VW.fpick=()=>{let h=_fpickV7();if(S.grade!=="10"&&S.subjects.length)h=h.replace(/Sužaisk žaidimą arba parašyk apie save – pasiūlysiu tiksliau\.|Siūlau išbandyti šias <b>3 sritis<\/b>\./,"Siūlau <b>3 sritis</b> pagal tavo pasirinktus dalykus.");return h;};
+
+/* ---------- 10 kl. pabaiga: dalykai, A ar B ---------- */
+const _subjV7=VW.subjects;
+VW.subjects=()=>{let h=_subjV7();const sel=S.subjDraft||S.subjects;const rec=recFor(SUBJ_BY);S.subjLvl=S.subjLvl||{};
+ const card='<div class="card"><h3>A ar B kursas?</h3><p class="muted small" style="margin:0">A – išplėstinis, B – bendrasis. Jei dalyko reikės stojant, dažniausiai verta rinktis A. Pasitark su klasės vadovu.</p>'+
+  (sel.length?sel.map(x=>{const v=S.subjLvl[x]||(rec.includes(x)?"A":"B");return '<div class="lvlrow"><span class="small" style="flex:1">'+x.replace(" (išplėstinis kursas)","")+(rec.includes(x)?' <span class="tag m">Stepas: A</span>':'')+'</span><div class="seg mini2">'+["A","B"].map(l=>'<button type="button" class="'+(v===l?"on":"")+'" data-lvl="'+esc(x)+'" data-lv="'+l+'">'+l+'</button>').join("")+'</div></div>';}).join(""):'<p class="empty">Pažymėk dalykus aukščiau.</p>')+'</div>';
+ const i=h.lastIndexOf('<button class="btn" type="button"');return i>0?h.slice(0,i)+card+h.slice(i):h;};
+
+/* ---------- 11 kl. pabaiga: egzaminai + VBE data ---------- */
+const _examsV7=VW.exams;
+VW.exams=()=>_examsV7().replace('<div class="content">','<div class="content"><div class="ai-box"><b>Svarbi data:</b> prašymą laikyti brandos egzaminus pateiksi 12 klasėje, dažniausiai iki lapkričio 24 d. Tikslią datą tikrink NŠA svetainėje.</div>');
+
+/* ---------- 12 kl.: užsienis, stojimo planas, CV + motyvacinis ---------- */
+const ABROAD=[["Jungtinė Karalystė","UCAS","Daugumai programų – iki 2027 m. sausio 13 d. Medicinai, Oksfordui ir Kembridžui – iki 2026 m. spalio 15 d."],
+ ["Nyderlandai","Studielink","Programoms su ribotu vietų skaičiumi – iki sausio 15 d., kitoms – iki gegužės 1 d."],
+ ["Danija","optagelse.dk","Prašymai priimami nuo vasario 1 d. Su užsienio atestatu – iki kovo 15 d. 12:00."]];
+function abroadView(){return header("Studijos")+studiesTop()+'<div class="content">'+
+ '<p class="muted small" style="margin:0">Terminai 2027 m. rudens priėmimui. Visada tikrink universiteto svetainėje.</p>'+
+ ABROAD.map(a=>'<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="flex:1">'+a[0]+'</h3><span class="pill" style="flex:none">'+a[1]+'</span></div><p class="small" style="margin:0">'+a[2]+'</p><button class="btn ghost" type="button" data-act="remindAbroad" data-c="'+esc(a[0])+'">'+((S.abroadRem||[]).includes(a[0])?"Priminimas įjungtas":"Priminti prieš terminą")+'</button></div>').join("")+
+ '<div class="ai-box"><b>Stepas:</b> Studijuojant užsienyje svarbu ir kalbos testas (pvz., IELTS), ir motyvacinis laiškas. Jį paruoši Aplanke.</div></div>'+tabbar();}
+const _studiesV9=VW.studies;
+VW.studies=()=>S.sview==="abroad"?(uniLocked()?lockedUni():abroadView()):_studiesV9();
+const _admV7=VW.admplan;
+VW.admplan=()=>{const n=S.savedStudies.length;return _admV7().replace('<h3>Mano prioritetai</h3>','<h3>Mano prioritetai <span class="muted small" style="font-weight:400">'+Math.min(n,9)+' / 9</span></h3><p class="muted small" style="margin:0">Bendrajame priėmime gali nurodyti iki 9 pageidavimų. Svarbiausią rašyk pirmą.</p>');};
+const _cvV5=VW.cv;
+VW.cv=()=>{const h=_cvV5();if(!premium())return h;const f=S.field?FB(S.field):null;const st=S.savedStudies[0]?studyById(S.savedStudies[0]):null;const items=S.portfolio.filter(p=>p.inCv!==false).slice(0,2);
+ const letter='Gerb. priėmimo komisija,\n\nnoriu studijuoti '+(st?st.prog.toLowerCase()+" ("+INST[st.inst].name+")":"pasirinktoje programoje")+'. '+(f?"Mane domina "+lcF(f)+". ":"")+(items.length?"Tai išbandžiau praktiškai: "+items.map(p=>p.title).join(", ")+". ":"")+'Studijose noriu …\n\nPagarbiai\n'+nm();
+ return h.replace('<button class="btn" type="button" data-act="copyCV">','<div class="card"><h3>Motyvacinio laiško juodraštis</h3><p class="muted small" style="margin:0">Tik pradžia – perrašyk savais žodžiais.</p><p class="small letter" style="margin:0;white-space:pre-line">'+esc(letter)+'</p></div><button class="btn" type="button" data-act="copyCV">');};
+
+/* ---------- kamienas ---------- */
+function nextAction(){if(!S.field&&S.goal){const p=firstOpen();if(p&&!["a2","f2"].includes(p[0]))return ["Kitas laiptelis: "+p[1],p[2]+".","Pradėti",partGo(p[0])];}return nextActionV7();}
+
+Object.assign(EN,{"Studijuojant užsienyje svarbu ir kalbos testas (pvz., IELTS), ir motyvacinis laiškas. Jį paruoši Aplanke.":"For studies abroad you also need a language test (e.g. IELTS) and a motivation letter. Prepare it in Portfolio.","Nuo „kas man įdomu?“ iki pirmos dienos naujame mieste": "From “what interests me?” to your first day in a new city", "Sprendimą priimi tu.": "You make the decision.", "„Nežinau“ – geras atsakymas.": "“I don't know” is a good answer.", "Pažymiai – tik maža dalis.": "Grades are only a small part.", "Čia saugu klysti, kiekvienas eina savo tempu.": "It's safe to make mistakes here; everyone goes at their own pace.", "Registruotis": "Sign up", "Tęsti su Google": "Continue with Google", "Mokykla ir klasė": "School and grade", "Kurioje klasėje esi?": "Which grade are you in?", "10 klasė · Atrask": "Grade 10 · Discover", "11 klasė · Išbandyk": "Grade 11 · Try", "12 klasė · Studijuok": "Grade 12 · Study", "Tikslas: pasirinkti dalykus 11–12 klasei": "Goal: choose subjects for grades 11–12", "Tikslas: pasirinkti brandos egzaminus": "Goal: choose matura exams", "Tikslas: įstoti į studijas": "Goal: get into university", "Papasakok apie save": "Tell me about yourself", "Keli greiti klausimai – pagal juos sudėliosiu tavo kelią.": "A few quick questions – I'll build your path from them.", "Ką veiki po pamokų?": "What do you do after school?", "Kiek laiko per dieną skiri mokymuisi namuose?": "How much time a day do you study at home?", "Kokius dalykus pasirinkai 11–12 klasei?": "Which subjects did you choose for grades 11–12?", "Kokius brandos egzaminus laikysi?": "Which matura exams will you take?", "Ką jau išbandei?": "What have you already tried?", "Kiek laiko galėsi skirti Future Step?": "How much time can you give Future Step?", "Sportas": "Sport", "Būrelis": "Club", "Muzika ar menas": "Music or art", "Kompiuteris ir žaidimai": "Computer and games", "Darbas": "Job", "Nieko ypatingo": "Nothing special", "Iki 1 val.": "Under 1 h", "1–2 val.": "1–2 h", "Daugiau nei 2 val.": "More than 2 h", "Šešėliavimas": "Job shadowing", "LJA ar projektas": "JA or a project", "Atvirų durų diena": "Open day", "Patikslinkime tikslą": "Let's refine the goal", "Kam tau to reikia?": "Why do you need it?", "Arba savais žodžiais": "Or in your own words", "Iki kada?": "By when?", "Patvirtinti tikslą": "Confirm goal", "Tavo didysis tikslas": "Your big goal", "Kad žinočiau, ką rinktis 11 klasėje": "So I know what to choose in grade 11", "Kad nesirinkčiau atsitiktinai": "So I don't choose at random", "Kad sprendimą priimčiau pats": "So I make the decision myself", "Kad laikyčiau tik reikalingus egzaminus": "So I only take the exams I need", "Kad spėčiau pasiruošti": "So I have time to prepare", "Kad žinočiau, į ką stoti": "So I know what to apply for", "Kad įstočiau ten, kur noriu": "So I get in where I want", "Kad nepraleisčiau terminų": "So I don't miss deadlines", "Kad turėčiau atsarginį planą": "So I have a backup plan", "Pirma užduotis": "First task", "Praleisti – sritį pasirinksiu pats": "Skip – I'll pick a field myself", "Pasirink stulpelį ir spausk, kas tinka. Gali pridėti ir savo. Nėra teisingų atsakymų.": "Pick a column and tap what fits. You can add your own. There are no right answers.", "Moku": "I can", "Dar nemoku": "Can't yet", "Nepatinka": "Dislike", "Tuščia": "Empty", "Savo variantas": "Your own", "Ką apie mane supranti?": "What do you understand about me?", "Pažymėk bent 3 dalykus": "Mark at least 3 things", "Matematika": "Maths", "Užsienio kalbos": "Foreign languages", "Rašyti": "Writing", "Piešti": "Drawing", "Programuoti": "Coding", "Konstruoti": "Building things", "Kalbėti prieš auditoriją": "Public speaking", "Padėti kitiems": "Helping others", "Organizuoti": "Organising", "Sportuoti": "Sport", "Gaminti maistą": "Cooking", "Rūpintis gyvūnais": "Caring for animals", "Skaičiuoti pinigus": "Counting money", "Filmuoti ir montuoti": "Filming and editing", "Muzika": "Music", "Ginčytis ir argumentuoti": "Debating", "Kas pasikartoja": "What repeats", "Ir moki, ir patinka:": "You can do it and like it:", "Nepatinka ir nesiseka:": "You dislike it and struggle:", "Keisti atsakymus": "Change answers", "A ar B kursas?": "Course A or B?", "Svarbi data:": "Important date:", "Priminti prieš terminą": "Remind me before the deadline", "Priminimas įjungtas": "Reminder on", "Jungtinė Karalystė": "United Kingdom", "Nyderlandai": "Netherlands", "Danija": "Denmark", "Terminai 2027 m. rudens priėmimui. Visada tikrink universiteto svetainėje.": "Deadlines for autumn 2027 entry. Always check the university website.", "Motyvacinio laiško juodraštis": "Motivation letter draft", "Tik pradžia – perrašyk savais žodžiais.": "Just a start – rewrite it in your own words.", "Aplankas": "Portfolio", "Moku, dar nemoku, patinka, nepatinka": "I can, can't yet, like, dislike", "Išsirink sritį ir ją išbandyk": "Pick a field and try it", "3 Stepo pasiūlytos sritys ir užduotys": "3 fields suggested by Stepas, and tasks", "A ar B kursas pagal kryptį": "Course A or B by direction", "Išbandyk veiklą gyvai": "Try an activity live", "Šešėliavimas, savanorystė, LJA, atvirų durų diena": "Job shadowing, volunteering, JA, open day", "Stepas pasiūlys, su kuo": "Stepas will suggest who", "Pasirink brandos egzaminus": "Choose matura exams", "Iki 9 programų eilės tvarka": "Up to 9 programmes in order", "Studijuok": "Study", "Studijos, stojimas ir CV": "Studies, admission and CV", "Iki 2027 m. gegužės 20 d. pasirinkti dalykus 11–12 klasei": "By 20 May 2027, choose subjects for grades 11–12", "Iki 2027 m. vasario 1 d. pasirinkti brandos egzaminus": "By 1 February 2027, choose matura exams", "Iki 2027 m. birželio 30 d. išsirinkti studijas ir pateikti prašymą": "By 30 June 2027, choose studies and apply", "Lengva pradžia:": "Easy start:", "Geras tikslas! Dar du klausimai, kad jis būtų tikrai": "Good goal! Two more questions to make it truly", "tavo": "yours", "Daugumai programų – iki 2027 m. sausio 13 d. Medicinai, Oksfordui ir Kembridžui – iki 2026 m. spalio 15 d.": "Most courses – by 13 January 2027. Medicine, Oxford and Cambridge – by 15 October 2026.", "Programoms su ribotu vietų skaičiumi – iki sausio 15 d., kitoms – iki gegužės 1 d.": "Programmes with limited places – by 15 January, others – by 1 May.", "Prašymai priimami nuo vasario 1 d. Su užsienio atestatu – iki kovo 15 d. 12:00.": "Applications open on 1 February. With a foreign diploma – by 15 March, 12:00.", "Bendrajame priėmime gali nurodyti iki 9 pageidavimų. Svarbiausią rašyk pirmą.": "In general admission you can list up to 9 choices. Put the most important first.", "Atitinka tavo dalykus:": "Matches your subjects:", "Nes pažymėjai:": "Because you marked:", "Tinka pagal tavo aprašymą.": "Fits your description.", "A – išplėstinis, B – bendrasis. Jei dalyko reikės stojant, dažniausiai verta rinktis A. Pasitark su klasės vadovu.": "A – extended, B – general. If you'll need the subject for admission, A is usually worth it. Ask your class teacher.", "Pažymėk, kad susipažinai su privatumo politika.": "Tick that you've read the privacy policy.", "Pažymėk dalykus aukščiau.": "Mark subjects above.", "Slaptažodis – bent 8 simboliai.": "Password – at least 8 characters.", "Įrašyk el. paštą.": "Enter your email.", "Įrašyk vardą arba slapyvardį.": "Enter a name or nickname."});
+PAT.push([/^Pridėti į „(.+)“$/,(m,a)=>"Add to “"+(EN[a]||a)+"”"]);
+
 /* ---------- render & events ---------- */
 const TOUR=[
  [".hello","Labas! Aš Stepas, tavo DI pagalbininkas. Per minutę parodysiu, kas kur yra."],
@@ -1628,7 +1829,7 @@ function drawTour(){const st=TOUR[S.tour];const app=$("#app");const ar=app.getBo
 function render(){
  $("#app").innerHTML=VW[S.screen]();
  document.querySelectorAll("#jump button").forEach(b=>b.classList.toggle("on",b.dataset.j===S.screen));
- if(S.screen==="about"){const ta=$("#f-about");ta.addEventListener("input",()=>{S.about=ta.value;const w=words(ta.value);const wc=$("#wc");wc.className="wc "+(w>100?"over":(w>=1?"ok":""));$("#wcMsg").textContent=wcMsg(w);$("#wcN").textContent=w+" / 100";$("#analyze").disabled=!(w>=1&&w<=100);});}
+ if(S.screen==="about"){const ta=$("#f-about");if(ta)ta.addEventListener("input",()=>{S.about=ta.value;const w=words(ta.value);const wc=$("#wc");wc.className="wc "+(w>100?"over":(w>=1?"ok":""));$("#wcMsg").textContent=wcMsg(w);$("#wcN").textContent=w+" / 100";$("#analyze").disabled=!(w>=1&&w<=100);});}
  hooks();
  if(S.tour!==null&&S.tour!==undefined&&S.screen==="home")drawTour();
  if(S.screen==="setup"){const i=$("#f-school");if(i){i.addEventListener("input",()=>{S.schoolQuery=i.value;const pos=i.selectionStart;render();const j=$("#f-school");j.focus();j.setSelectionRange(pos,pos);});}}
@@ -1888,16 +2089,103 @@ function respond(text){const n=norm(text);
  const fm=FIELDS.map(f=>[f,f.kw.filter(k=>n.includes(k)).length]).sort((a,b)=>b[1]-a[1]);const f=fm[0][1]>0?fm[0][0]:null;
  if(/uzdirb|atlygin|alga|kiek moka|algos/.test(n)){const id=f?f.id:S.field;aiSay({t:id&&SAL[id]?FB(id).name+": "+SAL[id]+" per mėnesį prieš mokesčius. Tai apytiksliai, pavyzdiniai duomenys – tikroje programoje rodysiu naujausius duomenis iš patikimų šaltinių.":"Atlyginimai labai priklauso nuo srities. Parašyk profesiją, pvz., „kiek uždirba programuotojas“."});return;}
  if(/bendrabut|nuoma|kur gyvent/.test(n)){aiSay({t:"Universitetų bendrabučiai dažniausiai kainuoja apie 100–200 € per mėnesį, profesinių mokyklų – apie 30–70 €. Daugiau rasi mokyklos ar universiteto puslapyje, skiltyje „Kur gyventi“. (Pavyzdiniai duomenys.)"});return;}
- if(/uzsien/.test(n)){aiSay({t:"Užsienio studijų skiltis dar ruošiama. Kol kas siūlau pasikalbėti su mokyklos karjeros specialistu – jis žino apie užsienio studijų galimybes.",cards:[{type:"spec"}]});return;}
+ if(/uzsien/.test(n)){aiSay({t:"Gali būti verta, jei nori patirties ir moki kalbą. Stojama kitaip nei Lietuvoje: JK – per UCAS (daugumai programų iki 2027 m. sausio 13 d.), Nyderlanduose – per Studielink (dažniausiai iki gegužės 1 d.), Danijoje – per optagelse.dk (iki kovo 15 d.). "+(uniLocked()?"Šią skiltį atrakinsi 11 klasėje.":"Visus terminus rasi: Mano kelias → Studijos → Užsienis.")+" Pasitark ir su karjeros specialistu.",cards:[{type:"spec"}]});return;}
+ {const ik=Object.keys(INST).find(k=>{const x=norm(INST[k].name);return n.includes(norm(k))&&norm(k).length>=2&&new RegExp("\\b"+norm(k)+"\\b").test(n)||n.includes(x);});if(ik&&/papasakok|kas yra|apie|koks|kokia/.test(n)){const I=INST[ik];aiSay({t:I.name+" ("+I.city+"). "+I.desc+(uniLocked()?" Universitetus atrakinsi 11 klasėje.":" Programas rasi: Mano kelias → Studijos.")});return;}}
  if(f&&/noriu but|noreciau but|tapti|ar man tink|domina|patinka/.test(n)){aiSay({t:"Sritis „"+lcF(f)+"“. Geriausia ją išbandyti praktiškai:",cards:[{type:"field",id:f.id}]});return;}
+ if(/dalyk/.test(n)&&/rinkt|pasirink|kokius|kuriuos/.test(n)){const f=S.field?FB(S.field):null;aiSay({t:f?"Sričiai „"+lcF(f)+"“ dažniausiai svarbūs: "+(SUBJ_BY[f.id]||[]).join(", ")+". Jei dalyko reikės stojant, rinkis A kursą. Galutinis sąrašas priklauso nuo tavo mokyklos.":"Pirmiausia išbandyk bent vieną sritį – tada pasiūlysiu dalykus pagal ją. Pradėk nuo 60 sekundžių žaidimo.",cards:f?[]:[{type:"game"}]});return;}
+ if(/po 10|po desimt|profesin/.test(n)){aiSay({t:"Taip. Po 10 klasės gali stoti į profesinę mokyklą: per 2–3 metus įgysi profesiją, o dažnai ir vidurinį išsilavinimą. Prašymai teikiami per LAMA BPO. Mokyklas rasi: Mano kelias → Studijos → Profesinės."});return;}
  S.chatAreas=[];respondV5base(text);}
 /* vertimas: stebime visus pokyčius telefone */
 (function(){const ph=document.querySelector(".phone")||document.body;new MutationObserver(ms=>{if(S.lang!=="en")return;ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1)trNode(nd);else if(nd.nodeType===3&&nd.parentNode)trNode(nd.parentNode);}));}).observe(ph,{childList:true,subtree:true});})();
 try{Object.defineProperty(window,"__fs",{get:()=>S});}catch(e){}
 
+/* ---------- v10 actions ---------- */
+const _finV9=ACT.finishFT;
+const _nextGoalV7=ACT.nextGoal;
+Object.assign(ACT,{
+ reg1(){const n=$("#f-name").value.trim(),em=$("#f-email").value.trim(),pw=$("#f-pass").value;
+   if(!n){toast("Įrašyk vardą arba slapyvardį.");return;}
+   if(!/.+@.+\..+/.test(em)){toast("Įrašyk el. paštą.");return;}
+   if(pw.length<8){toast("Slaptažodis – bent 8 simboliai.");return;}
+   S.name=n;S.email=em;go("setup");},
+ google(){S.name=S.name||"Ieva";S.email=S.email||"ieva@gmail.com";go("setup");toast("Prototipe Google prisijungimas imituojamas.");},
+ reg2(){if(!S.schoolId){toast("Pasirink mokyklą iš sąrašo.");return;}if(!$("#f-priv").checked){toast("Pažymėk, kad susipažinai su privatumo politika.");return;}
+   S.privacy=true;S.step=stepOfGrade(S.grade);S.startStep=S.step;S.sview=uniLocked()?"prof":"prog";S.mini={after:[],tried:[]};S.portfolio=[];S.firstFlow=true;go("mini");},
+ miniDone(){const m=S.mini;if(!(m.after||[]).length||!m.study||!m.know){toast("Atsakyk į pirmus tris klausimus.");return;}
+   if(S.grade!=="10"&&!S.subjects.length){toast("Pažymėk bent vieną dalyką.");return;}
+   S.miniDone=true;S.started=true;S.step=stepOfGrade(S.grade);S.startStep=S.step;
+   if(S.grade==="10"){S.fast=false;S.goal=null;go("goal");return;}
+   S.startWhy=startWhyFor(S.grade);S.fast=noExp();S.goal=null;go("start");},
+ useGoal(){const s=STEPS[S.step-1];S.goalBase={text:s.goal,date:s.date};S.goalWhy="";go("goalClar");},
+ customGoal(){const tx=(($("#g-text")||{}).value||"").trim(),dt=($("#g-date")||{}).value;if(!tx){toast("Parašyk savo tikslą arba rinkis siūlomą.");return;}
+   const vague=!dt||words(tx)<6||/pazinti sav|nezinau|kazk|geriau|noriu suzinot/.test(norm(tx));
+   S.goalBase={text:tx,date:dt||STEPS[S.step-1].date,own:true,vague};S.goalWhy="";go("goalClar");},
+ clarify2(){const b=S.goalBase||{text:STEPS[S.step-1].goal,date:STEPS[S.step-1].date};
+   const what=(($("#gc-what")||{}).value||"").trim(),own=(($("#gc-why")||{}).value||"").trim(),dt=($("#gc-date")||{}).value;
+   const why=own||S.goalWhy||"";
+   if(b.vague&&!what){toast("Parašyk, ką konkrečiai turėsi žinoti ar padaryti.");return;}
+   if(!why){toast("Pasirink arba parašyk, kam tau to reikia.");return;}
+   if(!dt){toast("Pasirink datą.");return;}
+   const body=b.vague?what.charAt(0).toLowerCase()+what.slice(1).replace(/\.$/,""):b.own?b.text.charAt(0).toLowerCase()+b.text.slice(1).replace(/\.$/,""):GOALBODY[S.step];
+   const w=/^kad\b/i.test(why)?", "+why.charAt(0).toLowerCase()+why.slice(1):" – "+why.charAt(0).toLowerCase()+why.slice(1);
+   const text=(b.own&&!b.vague&&/^iki\b/i.test(b.text)?b.text.replace(/\.$/,""):"Iki "+fmtDate(dt)+" "+body)+w.replace(/\.$/,"");
+   S.goal={text,date:dt,why};S.goalBase=null;S.goalClarify=false;
+   sheet('<div style="display:grid;justify-items:center;gap:8px;text-align:center">'+mascot(70,true)+'<p class="kicker">Tavo didysis tikslas</p><h3 style="font-size:1.1rem">'+esc(text)+'</h3><p class="muted small" style="margin:0">Suskaidžiau jį į 3 žingsnius. '+(S.tourDone?'':'Dabar per minutę parodysiu, kas kur yra.')+'</p></div><button class="btn" type="button" data-act="afterGoal">Toliau</button>');},
+ afterGoal(){closeSheet();if(!S.tourDone){S.tour=0;go("home");}else go("plan");},
+ analyze4(){if(me4n()<3)return;S.about=me4Text();analyze();go("results");},
+ me4Add(){const i=$("#me4-in");const v=(i&&i.value||"").trim();if(!v){toast("Įrašyk savo variantą.");return;}me4Put(S.me4col||"can",v.charAt(0).toUpperCase()+v.slice(1),true);render();},
+ remindAbroad(e,t){const c=t.dataset.c;S.abroadRem=S.abroadRem||[];if(!S.abroadRem.includes(c))S.abroadRem.push(c);toast("Priminsiu likus 2 savaitėms iki termino.");render();},
+ finishFT(){const first=!doneFieldTasks();if(S.firstFlow&&S.miniDone&&first)S.firstFlow=false;const r=_finV9.apply(this,arguments);if(first&&doneFieldTasks()&&!periodDone())setTimeout(()=>toast("Dar "+(periodTarget()-S.weekTasks)+" užduotis šią savaitę – ir liepsnelė užsidegs."),1800);return r;},
+ nextGoal(){const from=S.step;_nextGoalV7();if(from===1)toast("Sveikinu! Atsirakino 11 klasės šaka „Išbandyk“.");else if(from===2)toast("Sveikinu! Atsirakino 12 klasės šaka „Studijuok“.");}
+});
+function me4Put(col,v,force){const m=me4();const on=m[col].includes(v);if(on&&!force){m[col]=m[col].filter(x=>x!==v);return;}if(!on)m[col].push(v);const o=ME4OPP[col];m[o]=m[o].filter(x=>x!==v);}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".phone"))return;const d=t.dataset;const stop=()=>e.stopImmediatePropagation();
+ if(d.mq){stop();const a=S.mini[d.mq]=S.mini[d.mq]||[];const v=d.v;const none=["Nieko ypatingo","Dar nieko"];
+   if(a.includes(v))S.mini[d.mq]=a.filter(x=>x!==v);else S.mini[d.mq]=none.includes(v)?[v]:a.filter(x=>!none.includes(x)).concat(v);render();return;}
+ if(d.msubj){stop();const v=d.msubj;S.subjects=S.subjects.includes(v)?S.subjects.filter(x=>x!==v):S.subjects.concat(v);render();return;}
+ if(d.mexam){stop();const v=d.mexam;S.exams=S.exams.includes(v)?S.exams.filter(x=>x!==v):S.exams.concat(v);render();return;}
+ if(d.why){stop();S.goalWhy=S.goalWhy===d.why?"":d.why;const i=$("#gc-why");if(i)i.value="";render();return;}
+ if(d.col){stop();S.me4col=d.col;render();return;}
+ if(d.chipv){stop();me4Put(S.me4col||"can",d.chipv);render();return;}
+ if(d.lvl){stop();S.subjLvl=S.subjLvl||{};S.subjLvl[d.lvl]=d.lv;render();return;}
+},true);
+
+/* jump: medžio šakos g10_/g11_/g12_ */
+function seedGrade(g){S.role="student";S.grade=g;S.step=stepOfGrade(g);S.startStep=S.step;if(!S.name)S.name="Ieva";if(!S.email)S.email="ieva@pastas.lt";if(!S.schoolId)S.schoolId="s1";S.privacy=true;S.miniDone=true;S.started=true;
+ S.mini={after:["Būrelis","Kompiuteris ir žaidimai"],study:"1–2 val.",know:"Turiu kelias idėjas",tried:g==="10"?[]:["Būrelis","LJA ar projektas"]};
+ if(g==="10"){S.subjects=[];S.exams=[];}else if(!S.subjects.length)S.subjects=["Matematika (išplėstinis kursas)","Ekonomika ir verslumas","Informacinės technologijos"];
+ if(g==="11")S.exams=[];if(g==="12"&&!S.exams.length)S.exams=["Lietuvių kalba ir literatūra","Matematika","Anglų kalba"];
+ S.sview=g==="10"?"prof":"prog";
+ if(!S.goal||S.goalGrade!==g){const s=STEPS[S.step-1];S.goal={text:s.goal,date:s.date};S.goalGrade=g;}}
+function seedMe4(){S.me4={can:["Matematika","Organizuoti"],cant:["Piešti"],like:["Skaičiuoti pinigus","Matematika","Programuoti"],dis:["Chemija"]};S.me4col="can";}
+function jump10(id){
+ if(id==="register"||id==="welcome"){const l=S.lang;Object.assign(S,fresh());S.lang=l;S.screen="register";render();return true;}
+ if(id==="goalDone"){seedGrade("10");return false;}
+ if(id==="setup"){S.role="student";if(!S.name)S.name="Ieva";go("setup");return true;}
+ const m=/^g(10|11|12)_(.+)$/.exec(id);if(!m)return false;const g=m[1],r=m[2];
+ if(S.grade!==g){S.field="";S.ftried=[];S.fhist=[];S.fxp={};S.fidx={};S.interest={};S.savedStudies=[];S.tried=[];S.booking=null;S.admPlan=false;S.goal=null;}
+ seedGrade(g);
+ const plain=["mini","start","goal","goalClar","tour","quick","about","results","fast"];
+ if(r==="mini"){S.goal=null;S.started=false;S.miniDone=false;S.mini={after:[],tried:[]};if(g!=="10")S.subjects=[];if(g==="12")S.exams=[];go("mini");return true;}
+ if(r==="start"){S.goal=null;S.mini.tried=g==="12"?["Dar nieko"]:S.mini.tried;S.startWhy=startWhyFor(g);S.fast=noExp();go("start");return true;}
+ if(r==="fast"){S.mini.tried=["Dar nieko"];S.fast=true;S.goal={text:STEPS[2].goal,date:STEPS[2].date};go("plan");return true;}
+ if(r==="goal"){S.goal=null;S.goalClarify=false;go("goal");return true;}
+ if(r==="goalClar"){const s=STEPS[S.step-1];S.goalBase={text:s.goal,date:s.date};S.goalWhy="";go("goalClar");return true;}
+ if(r==="tour"){S.tourDone=false;S.tour=0;go("home");return true;}
+ if(r==="quick"){S.field="";S.ftried=[];S.fhist=[];S.fxp={};S.fidx={};S.interest={};S.weekTasks=0;S.doneToday=false;S.gameDone=false;S.game=[];S.firstFlow=true;S.tourDone=true;go("quick");return true;}
+ if(r==="about"){seedMe4();S.aboutDone=false;go("about");return true;}
+ if(r==="results"){seedMe4();S.about=me4Text();analyze();go("results");return true;}
+ if(r==="fpick"){if(g!=="10"){S.aboutDone=false;S.about="";S.score={};AREAS.forEach(a=>S.score[a]=0);}S.field="";go("fpick");return true;}
+ if(r==="studies"){needField();S.sview=g==="10"?"prof":"prog";go("studies");return true;}
+ if(r==="abroad"){needField();S.sview="abroad";go("studies");return true;}
+ if(r==="pinst"){needField();go("pinst",{id:"p2"});return true;}
+ jump(r);S.grade=g;if(S.screen!=="housing"&&S.screen!=="mates"&&S.screen!=="semester"&&S.step!==4)S.step=stepOfGrade(g);render();return true;}
+try{window.__dbgfs=()=>FIELDS.map(f=>f.id+":"+fieldScore(f).toFixed(1)+JSON.stringify(fieldEv(f))).join(" ")+" | "+suggestFields().map(x=>x.f.id+"("+x.why+")").join(", ");}catch(e){}
+try{window.__suggest=(x,grade,subj)=>{S.grade=grade||"10";S.subjects=subj||[];S.game=[];S.field="";if(Array.isArray(x)){S.me4={can:x[0],cant:x[1],like:x[2],dis:x[3]};S.about=me4Text();}else{S.me4={can:[],cant:[],like:[],dis:[]};S.about=x;}if(S.about)analyze();else{S.aboutDone=false;}return suggestFields().map(o=>o.f.name+" ("+o.why+")");};}catch(e){}
+
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,a[data-act]");if(!t||!t.closest(".phone,#jump"))return;
- if(t.dataset.tour){const v=t.dataset.tour;if(v==="next"){S.tour++;render();}else{S.tour=null;S.tourDone=true;if(v==="end"){go("home");}else render();}return;}
+ if(t.dataset.tour){const v=t.dataset.tour;if(v==="next"){S.tour++;render();}else{S.tour=null;S.tourDone=true;if(v==="end"){go(afterTour());}else render();}return;}
  if(t.dataset.go){const g=t.dataset.go;if(g==="inst"&&!t.dataset.id&&S.params.inst)go(g,{id:S.params.inst});else if(["act","reflect","study","inst","sThread","sPupil","spec"].includes(g))go(g,{id:t.dataset.id||S.params.id});else go(g);if(g==="chat"&&S.aiConsent)startChat();return;}
  if(t.dataset.act&&ACT[t.dataset.act]){ACT[t.dataset.act](e,t);return;}
  if(t.dataset.school){S.schoolId=t.dataset.school;render();return;}
@@ -1922,13 +2210,15 @@ document.addEventListener("submit",e=>{
  if(e.target.id==="replyForm"){e.preventDefault();const v=$("#replyIn").value.trim();if(!v)return;const th=S.threads.find(x=>x.id===e.target.dataset.id);th.msgs.push({me:true,t:v,time:"Dabar"});if(th.id==="mine"&&S.myMsgs.length)S.myMsgs[0].reply=v;render();const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;return;}
  if(e.target.id!=="chatForm")return;e.preventDefault();const v=$("#chatIn").value;send(v);});
 
-const JUMPS=[["#","Pradžia ir tikslas"],["welcome","Pradžios ekranas"],["register","Registracija"],["setup","Mokyklos pasirinkimas"],["game","60 s žaidimas (pirma užduotis)"],["gameRes","Žaidimo rezultatas"],["quick","Greita pradžia be žaidimo"],["mini","Mini testas (tikslui)"],["start","Nuo kurio laiptelio pradėti"],["goal","Didysis tikslas"],["goalClarify","Stepas tikslina tikslą"],["plan","Mano kelias: 3 laipteliai"],["fast","Greitasis režimas (12 kl.)"],["goalDone","Tikslas pasiektas"],["tour","Pažintis su Stepu (turas)"],["home","Pradžia"],
- ["#","Sritys ir užduotys"],["about","Apie mane (aprašymas)"],["results","Ką supratau"],["fpick","3 Stepo pasiūlytos sritys"],["field","Mano sritis"],["ftask_sit","Užduotis: situacija iš darbo"],["ftask_day","Užduotis: diena profesijoje"],["ftask_chal","Užduotis: iššūkis realybėje"],["ftask_fact","Užduotis: ar žinai?"],["ftask_check","Klausimas: ar dar patinka?"],["ftask_adv","Sunkesnė užduotis (Tyrėjas)"],["ftask_proj","Mini projektas (sunki)"],["ftask_lang","Profesijos kalba (lotynų ir kt.)"],["timeSkip","Prasukti laiką (+1 diena)"],["shop","Kibirkščių parduotuvė"],["voices","Tikrų žmonių balsai"],["progress","Lygiai ir ženkliukai"],["week","Stepo savaitės santrauka"],["friends","Draugai ir klasės iššūkis"],["vac","Atostogų veiklos"],["vacMode","Pradžia atostogų metu"],
- ["#","Veiklos, studijos, planai"],["acts","Veiklos"],["act","Veiklos aprašas"],["reflect","Apmąstymas po veiklos"],["subjects","Dalykai 11–12 klasei"],["exams","Brandos egzaminai"],["studies","Studijos (10 kl.: profesinės)"],["pinst","Profesinė mokykla"],["studies11","Studijos (11 kl.: universitetai)"],["study","Studijų programa"],["inst","Universiteto puslapis"],["specs","Specialistai"],["spec","Specialisto profilis"],["abroad","Užsienis"],["admplan","Stojimo planas"],["step4","Po stojimų: Įsikurk"],["housing","Būstas studijų metais"],["mates","Kursiokų grupė"],["semester","Pirmas semestras"],["calendar","Datos ir galimybės"],["chat","Pokalbis su Stepu"],["crisis","Stepas: pagalba krizėje"],["langEN","Kalba: EN / LT"],["folio","Patirties aplankas"],["cv","CV juodraštis"],["plans","Planai"],["profile","Profilis ir nustatymai"],
- ["#","Karjeros specialisto pusė"],["sLogin","Prisijungimas"],["sHome","Apžvalga"],["sCons","Konsultacijos"],["sMsgs","Žinutės"],["sPupils","Mokiniai"],["sPupil","Mokinio profilis"],["sCal","Kalendorius"]];
+const JUMPS=[["#","Šaknis (visiems)"],["register","Registracija"],["setup","Mokykla ir klasė"],
+ ["#","🌱 10 klasė: Atrask"],["g10_mini","Mini testas"],["g10_goal","Didysis tikslas"],["g10_goalClar","Stepas tikslina tikslą"],["g10_tour","Pažintis su Stepu (turas)"],["g10_quick","Pirma užduotis: 60 s žaidimas"],["g10_gameRes","Žaidimo rezultatas"],["g10_about","Apie mane (4 stulpeliai)"],["g10_results","Ką supratau"],["g10_fpick","3 Stepo pasiūlytos sritys"],["g10_field","Mano sritis"],["g10_ftask_sit","Užduotis: situacija iš darbo"],["g10_ftask_day","Užduotis: diena profesijoje"],["g10_ftask_chal","Užduotis: iššūkis realybėje"],["g10_ftask_fact","Užduotis: ar žinai?"],["g10_ftask_check","Klausimas: ar dar patinka?"],["g10_subjects","Dalykai 11–12 klasei (A ar B)"],["g10_studies","Profesinės mokyklos"],["g10_pinst","Profesinė mokykla"],
+ ["#","🌿 11 klasė: Išbandyk"],["g11_mini","Mini testas (+ dalykai, patirtis)"],["g11_start","Nuo kurio laiptelio pradėti"],["g11_goal","Didysis tikslas"],["g11_goalClar","Stepas tikslina tikslą"],["g11_tour","Pažintis su Stepu (turas)"],["g11_quick","Pirma užduotis"],["g11_fpick","Sritys pagal dalykus"],["g11_field","Mano sritis"],["g11_acts","Veiklos"],["g11_act","Veiklos aprašas"],["g11_reflect","Apmąstymas po veiklos"],["g11_specs","Specialistai"],["g11_spec","Specialisto profilis"],["g11_ftask_adv","Sunkesnė užduotis (Tyrėjas)"],["g11_ftask_lang","Profesijos kalba"],["g11_ftask_proj","Mini projektas (Premium)"],["g11_folio","Patirties aplankas"],["g11_exams","Brandos egzaminai"],
+ ["#","🌳 12 klasė: Studijuok"],["g12_mini","Mini testas (+ dalykai, egzaminai)"],["g12_start","Nuo kurio laiptelio pradėti"],["g12_fast","Greitasis režimas"],["g12_goal","Didysis tikslas"],["g12_goalClar","Stepas tikslina tikslą"],["g12_tour","Pažintis su Stepu (turas)"],["g12_studies","Studijos"],["g12_study","Studijų programa"],["g12_inst","Universiteto puslapis"],["g12_abroad","Užsienis"],["g12_calendar","Datos ir galimybės"],["g12_admplan","Stojimo planas (iki 9)"],["g12_cv","CV ir motyvacinis laiškas"],["g12_step4","Po stojimų: Įsikurk"],["g12_housing","Būstas studijų metais"],["g12_mates","Kursiokų grupė"],["g12_semester","Pirmas semestras"],
+ ["#","Kamienas (visiems)"],["home","Pradžia"],["plan","Mano kelias: 3 laipteliai"],["chat","Pokalbis su Stepu"],["week","Stepo savaitės santrauka"],["goalDone","Tikslas pasiektas"],["progress","Lygiai ir ženkliukai"],["shop","Kibirkščių parduotuvė"],["friends","Draugai ir klasės iššūkis"],["vac","Atostogų veiklos"],["vacMode","Pradžia atostogų metu"],["folio","Patirties aplankas"],["plans","Planai"],["profile","Profilis ir nustatymai"],["crisis","Stepas: pagalba krizėje"],["langEN","Kalba: EN / LT"],["timeSkip","Prasukti laiką (+1 diena)"],
+ ["#","Karjeros specialisto pusė"],["sLogin","Prisijungimas"],["sHome","Apžvalga"],["sPupils","Mokiniai"],["sPupil","Mokinio profilis"],["sCons","Konsultacijos"],["sMsgs","Žinutės"],["sCal","Kalendorius"]];
 $("#jump").innerHTML=JUMPS.map(j=>j[0]==="#"?'<p class="label" style="margin:10px 0 2px 10px">'+j[1]+'</p>':'<button type="button" data-j="'+j[0]+'">'+j[1]+'</button>').join("");
 function jump(id){
- closeSheet();S.tour=null;if(jump7(id))return;
+ closeSheet();S.tour=null;if(jump10(id))return;if(jump7(id))return;
  const specScreens=["sLogin","sHome","sCons","sMsgs","sPupils","sPupil","sCal"];
  if(specScreens.includes(id)){ if(id==="sLogin"){S.role="student";go("sLogin");return;} S.role="spec";
    if(id==="sCal"){S.efilter="Visi";go("calendar");return;} if(id==="sPupil"){go("sPupil",{id:0});return;} go(id);return;}
