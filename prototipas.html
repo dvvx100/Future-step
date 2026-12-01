@@ -428,6 +428,19 @@ button.card{font:inherit;color:inherit;width:100%}
 #colorBox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
 .content>*{flex-shrink:0}
+/* v12 */
+.gbar{height:4px;background:var(--line)}.gbar div{height:100%;background:var(--actc);transition:width .3s}
+.g5q{font-size:1.35rem;line-height:1.25;margin:8px 0 4px;text-align:center;text-wrap:balance}
+.g5grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g5o{display:grid;gap:8px;justify-items:center;align-content:center;text-align:center;min-height:128px;padding:14px 10px;border-radius:18px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:.92rem;line-height:1.25;transition:transform .12s}
+.g5o:active{transform:scale(.96)}.g5o:hover{border-color:var(--actc)}
+.g5e{font-size:2.2rem;line-height:1}
+.archc{display:grid;gap:6px;justify-items:center;text-align:center;padding:18px 14px;border-radius:20px;background:linear-gradient(160deg,var(--act-soft),var(--primary-soft))}
+.archE{font-size:3rem;line-height:1}
+.jobc{display:grid;gap:8px;justify-items:center;text-align:center;padding:28px 16px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,44,80,.08);min-height:260px;align-content:center}
+.jobE{font-size:4rem;line-height:1}
+.jobbtns{display:flex;justify-content:center;gap:18px}
+.vb.big{width:64px;height:64px;border-radius:50%;font-size:1.6rem}
 </style>
 </head>
 <body>
@@ -619,7 +632,7 @@ function fresh(){return {screen:"register",params:{},name:"",email:"",schoolId:"
   threads:[{id:"t1",student:"Lukas S.",grade:"10",msgs:[{me:false,t:"Laba diena, kokius dalykus rinktis 11 klasėje, jei domina ekonomika?",time:"10:24"}],unread:true},{id:"t2",student:"Gabija K.",grade:"12",msgs:[{me:false,t:"Ar galėtume konsultacijoje aptarti ir slaugos studijas?",time:"Vakar"},{me:true,t:"Žinoma, pasiruoškite klausimų sąrašą.",time:"Vakar"}],unread:false}],
   pupils:[{name:"Gabija K.",grade:"12",areas:[G,SO],strengths:["Empatija","Kruopštumas"],studies:["lsmu-med","vu-psi"],acts:["savanoryste"],active:"Šiandien"},{name:"Matas P.",grade:"11",areas:[T],strengths:["Loginis mąstymas"],studies:["ktu-ps","vu-mat"],acts:["robotika"],active:"Prieš 2 d."},{name:"Lukas S.",grade:"10",areas:[V],strengths:["Iniciatyvumas"],studies:[],acts:["lja"],active:"Prieš 5 d."}],
   specHours:"Antradieniais ir ketvirtadieniais 13:00–15:00",
-  points:0,aboutPts:false,tasksDone:[],taskAnswers:{},reviewSeen:false,plan:"free",notifOn:true,notifFreq:"Kartą per savaitę",notifSeen:false,
+  points:0,aboutPts:false,tasksDone:[],taskAnswers:{},reviewSeen:false,plan:"premium",notifOn:true,notifFreq:"Kartą per savaitę",notifSeen:false,
   portfolio:[{id:"p1",title:"Mokinių mokomoji bendrovė (LJA)",type:"Programa",date:"2026-05",desc:"Su komanda kūrėme ir pardavinėjome atvirukus mokyklos mugėje. Buvau atsakinga už skaičiavimus.",img:null,inCV:true}],
   draft:null,specType:"Visi",specMine:true,specQuery:"",tour:null,tourDone:false,streak:0,doneToday:false,
   mini:{},tempo:"1",step:1,startStep:1,startWhy:"",fast:false,goal:null,goalClarify:false,goalDraft:"",started:false,stepsDone:[],
@@ -1708,7 +1721,6 @@ VW.mini=()=>{const g=S.grade;const m=S.mini;m.after=m.after||[];m.tried=m.tried|
  return header("Papasakok apie save",S.started?"home":"setup")+'<div class="content">'+
  '<div class="hello" style="grid-template-columns:52px 1fr"><span>'+mascot(52,true)+'</span><div class="bubble"><p class="small">Keli greiti klausimai – pagal juos sudėliosiu tavo kelią.</p></div></div>'+
  '<div class="field"><span>Ką veiki po pamokų?</span>'+optsMulti("after",AFTER,m.after)+'</div>'+
- '<div class="field"><span>Kiek laiko per dieną skiri mokymuisi namuose?</span>'+optsOne("study",STUDYT)+'</div>'+
  '<div class="field"><span>Ar žinai, ką norėtum veikti po mokyklos?</span>'+optsOne("know",KNOW)+'</div>'+
  (g!=="10"?'<div class="field"><span>Kokius dalykus pasirinkai 11–12 klasei?</span>'+optsMulti("",SUBJECTS,S.subjects,"msubj")+'</div>':'')+
  (g==="12"?'<div class="field"><span>Kokius brandos egzaminus laikysi?</span>'+optsMulti("",EXAMS,S.exams,"mexam")+'</div>':'')+
@@ -1977,6 +1989,126 @@ Object.assign(EN,{"Kurioje klasėje esi?": "Which grade are you in?", "10 klasė
 PAT.push([/^Pradėti nuo: (.+)$/,(m,a)=>"Start with: "+(EN[a]||a)],[/^Kita užduotis – (.+)$/,(m,a)=>"Next task – "+({"rytoj":"tomorrow","po 2 dienų":"in 2 days","kitą savaitę":"next week"}[a]||a)],[/^Žaidime rinkaisi (\d+) kart\.$/,"Picked $1× in the game"]);
 const _profV11b=VW.profile;VW.profile=()=>_profV11b().replace("Lygiai ir ženkliukai","Ženkliukai");
 
+/* ===================== v12: įdomesnis žaidimas, daugiau veiklos, tikras DI ===================== */
+/* 5 klausimų žaidimas: [klausimas, ...variantai]; variantas = [tekstas, sritis1, sritis2, tipas, vertybė, DI, emoji] */
+GAME.length=0;
+GAME.push(
+ ["Gavai 1000 €. Ką darai?",["Investuoju į savo idėją","vers","it","L","money","","🚀"],["Perku įrangą ir kuriu","diz","kulin","K","mastery","","🎨"],["Keliauju ir ilsiuosi","sport","kulin","M","balance","","✈️"],["Dalį skiriu gyvūnų prieglaudai","vet","psi","G","meaning","","🐾"]],
+ ["Kas tave labiausiai užveda?",["Suprasti, kaip kas veikia","bio","inz","T","","","🔬"],["Padėti, kai kažkam sunku","med","psi","G","","","💚"],["Sukurti tai, ko dar nėra","diz","it","K","","","✨"],["Laimėti ir vesti komandą","vers","sport","L","","","🏆"]],
+ ["Tavo ideali darbo diena:",["Prie kompiuterio, savo tempu","it","diz","T","","","💻"],["Tarp žmonių, kas dieną kitaip","teis","psi","G","","","🗣️"],["Rankomis ir judant","inz","vet","M","","","🔧"],["Su komanda prie didelio tikslo","vers","teis","L","","","📈"]],
+ ["DI perims dalį darbų. Ką renkiesi?",["Kurti DI įrankius","it","inz","T","","build","🤖"],["Darbą su žmonėmis – jo DI neatstos","med","psi","G","","human","🫶"],["Amatą, kurį darai rankomis","kulin","vet","M","","craft","🛠️"],["Naudoti DI ir kurti greičiau","diz","vers","K","","use","⚡"]],
+ ["Po 10 metų norėčiau…",["Gerai uždirbti","vers","it","L","money","","💰"],["Daryti kažką prasmingo","med","bio","G","meaning","","🌍"],["Turėti laiko sau","sport","diz","M","balance","","🧘"],["Būti geriausiu savo srityje","teis","inz","T","mastery","","🥇"]]);
+const ARCH={T:["Tyrėjas","🔬","Tau svarbu suprasti, kodėl. Klausimai tau – ne kliūtis, o kuras."],G:["Globėjas","💚","Žmonės tau rūpi. Šalia tavęs kitiems ramiau."],K:["Kūrėjas","✨","Matai tai, ko dar nėra – ir nori tai padaryti."],L:["Lyderis","🏆","Mėgsti tikslą, komandą ir rezultatą."],M:["Meistras","🔧","Tau patinka daryti rankomis ir matyti rezultatą iš karto."]};
+const VAL={money:["Pinigai","rodysiu atlyginimus"],meaning:["Prasmė","rodysiu, kam padedi"],balance:["Laisvas laikas","rodysiu darbo ritmą"],mastery:["Meistrystė","rodysiu, kaip tobulėti"]};
+const AISTANCE={build:"Nori kurti DI",human:"Renkiesi darbą su žmonėmis",craft:"Renkiesi amatą",use:"Nori dirbti kartu su DI"};
+function g5(){const a={},v={};let ai="";(S.g5||[]).forEach(o=>{if(o[3])a[o[3]]=(a[o[3]]||0)+1;if(o[4])v[o[4]]=(v[o[4]]||0)+1;if(o[5])ai=o[5];});
+ const top=o=>Object.keys(o).sort((x,y)=>o[y]-o[x])[0];return {arch:top(a)||"T",val:top(v)||"",ai};}
+
+/* sričių papildoma informacija pagal vertybę ir DI požiūrį */
+const MEANING={med:"Kasdien padedi žmonėms pasveikti.",psi:"Padedi žmonėms jaustis geriau.",it:"Tavo programą gali naudoti tūkstančiai.",inz:"Kuri tai, kuo žmonės naudojasi kasdien.",vers:"Kuri darbo vietas ir sprendžia problemas.",diz:"Darai pasaulį aiškesnį ir gražesnį.",teis:"Gini žmonių teises.",bio:"Atrandi, kaip veikia gamta.",kulin:"Žmonės ateina pas tave švęsti.",sport:"Padedi žmonėms būti sveikiems.",vet:"Gydai tuos, kurie patys pasakyti negali."};
+const RHYTHM={med:"Budėjimai, kartais naktimis.",psi:"Dažniausiai dieną, galima ir nuotoliu.",it:"Lankstus grafikas, dažnai iš namų.",inz:"Dažniausiai darbo dienomis, kartais objekte.",vers:"Priklauso nuo įmonės, būna įtemptų laikotarpių.",diz:"Lankstus, bet terminai įtempti.",teis:"Daug darbo prieš teismo posėdžius.",bio:"Laboratorijoje, dažniausiai dieną.",kulin:"Vakarai ir savaitgaliai.",sport:"Ankstyvi rytai ir vakarai.",vet:"Pamainos, kartais skubūs iškvietimai."};
+const GROW={med:"Po studijų – rezidentūra ir specializacija.",psi:"Magistras, vėliau terapijos mokymai.",it:"Nuolat mokaisi naujų technologijų.",inz:"Projektai vis didesni ir sudėtingesni.",vers:"Nuo analitiko iki vadovo.",diz:"Portfolio auga su kiekvienu projektu.",teis:"Praktika, tada advokato egzaminas.",bio:"Magistras, doktorantūra, tyrimai.",kulin:"Nuo virėjo iki šefo.",sport:"Trenerio kategorijos ir sertifikatai.",vet:"Specializacija: smulkūs ar ūkiniai gyvūnai."};
+const AIF={med:"DI padeda diagnozuoti, bet sprendžia ir su pacientu kalbasi gydytojas.",psi:"Pokalbis ir pasitikėjimas lieka žmogaus darbas.",it:"DI rašo dalį kodo, todėl vertinamas gebėjimas spręsti problemas.",inz:"DI greitina skaičiavimus, atsakomybė lieka inžinieriui.",vers:"DI analizuoja duomenis, sprendimus priima žmonės.",diz:"DI generuoja idėjas, skonis ir sprendimai – tavo.",teis:"DI padeda ieškoti dokumentų, bet ginti reikia žmogaus.",bio:"DI padeda analizuoti duomenis, eksperimentai lieka laboratorijoje.",kulin:"Rankų darbas – DI jo nepakeis.",sport:"Treneris – žmogus šalia, DI tik skaičiuoja.",vet:"Gyvūną gydyti reikia rankomis."};
+function whyLine(f){const v=g5().val;if(v==="money"&&SAL[f.id])return "💰 "+SAL[f.id];if(v==="meaning")return "🌍 "+MEANING[f.id];if(v==="balance")return "🧘 "+RHYTHM[f.id];if(v==="mastery")return "🥇 "+GROW[f.id];return "";}
+
+/* žaidimas: vienas klausimas, 4 didelės plytelės */
+VW.game=()=>{const i=(S.g5||[]).length;const g=GAME[Math.min(i,GAME.length-1)];
+ return header((i+1)+" / "+GAME.length,S.started?"home":"setup")+'<div class="gbar"><div style="width:'+(i/GAME.length*100)+'%"></div></div><div class="content">'+
+ '<h3 class="g5q">'+g[0]+'</h3><div class="g5grid">'+g.slice(1).map((o,k)=>'<button type="button" class="g5o" data-g5="'+(k+1)+'"><span class="g5e">'+o[6]+'</span><span>'+o[0]+'</span></button>').join("")+'</div>'+
+ '<p class="muted small" style="margin:0;text-align:center">Rinkis greitai – pirma mintis dažniausiai teisinga.</p></div>';};
+
+/* rezultatas: tipas + vertybė + 3 sritys 👍/👎 */
+VW.gameRes=()=>{initSug();const r=g5();const A=ARCH[r.arch];const v=S.vote||{};const liked=S.sug.filter(id=>v[id]===1);
+ return header("Tavo rezultatas",null)+'<div class="content">'+
+ '<div class="archc"><span class="archE">'+A[1]+'</span><p class="kicker" style="margin:0">Tu –</p><h2 style="margin:0">'+A[0]+'</h2><p style="margin:0">'+A[2]+'</p>'+
+ (r.val?'<span class="pill">Tau svarbiausia: '+VAL[r.val][0]+'</span>':'')+'<button class="btn text" type="button" data-act="shareArch" style="padding:0;justify-self:center">Pasidalinti su draugu</button></div>'+
+ '<p class="label" style="margin:0">Sritys tau: pažymėk 👍 arba 👎</p>'+
+ S.sug.map(id=>{const f=FB(id),g=gamePicks(f);return '<div class="card vote'+(v[id]===1?" up":"")+'"><div style="flex:1"><b>'+f.name+'</b><span class="muted small" style="display:block">'+(g?"Žaidime rinkaisi "+g+" kart.":"Populiari sritis")+'</span></div>'+
+  '<button type="button" class="vb'+(v[id]===1?" on":"")+'" data-vote="'+id+'" data-v="1" aria-label="Patinka">👍</button><button type="button" class="vb" data-vote="'+id+'" data-v="-1" aria-label="Nepatinka">👎</button></div>';}).join("")+
+ '<button class="btn" type="button" data-act="startLiked"'+(liked.length?"":" disabled")+'>'+(liked.length?"Pradėti nuo: "+FB(liked[0]).name:"Pažymėk bent vieną 👍")+'</button></div>';};
+
+/* ---------- profesijų kortelės (👍 / 🤷 / 👎) – visada galima ---------- */
+const JOBS=[["Gydytojas","med","🩺","Nustato ligas ir gydo žmones."],["Slaugytojas","med","💉","Rūpinasi pacientais kasdien."],["Odontologas","med","🦷","Gydo dantis ir šypsenas."],
+ ["Psichologas","psi","🧠","Padeda suprasti jausmus ir elgesį."],["Socialinis darbuotojas","psi","🤝","Padeda šeimoms sunkiu metu."],["Mokytojas","psi","📚","Moko ir įkvepia vaikus."],
+ ["Programuotojas","it","💻","Kuria programas ir svetaines."],["Žaidimų kūrėjas","it","🎮","Kuria kompiuterinius žaidimus."],["Kibernetinio saugumo specialistas","it","🔐","Saugo sistemas nuo įsilaužėlių."],
+ ["Inžinierius konstruktorius","inz","⚙️","Projektuoja mašinas ir įrenginius."],["Elektrikas","inz","⚡","Įrengia ir taiso elektros sistemas."],["Architektas","inz","🏛️","Projektuoja pastatus."],
+ ["Verslininkas","vers","🚀","Kuria savo įmonę."],["Finansų analitikas","vers","📊","Skaičiuoja, kur verta investuoti."],["Rinkodaros specialistas","vers","📣","Sugalvoja, kaip parduoti idėją."],
+ ["Grafikos dizaineris","diz","🎨","Kuria logotipus ir plakatus."],["Vaizdo kūrėjas","diz","🎬","Filmuoja ir montuoja vaizdo įrašus."],["Interjero dizaineris","diz","🛋️","Kuria jaukias erdves."],
+ ["Advokatas","teis","⚖️","Gina žmonių teises teisme."],["Policijos pareigūnas","teis","🚓","Saugo tvarką ir žmones."],["Diplomatas","teis","🌍","Atstovauja Lietuvai užsienyje."],
+ ["Biologas tyrėjas","bio","🔬","Tiria gyvus organizmus laboratorijoje."],["Ekologas","bio","🌿","Saugo gamtą ir tiria aplinką."],["Chemikas","bio","🧪","Kuria naujas medžiagas ir vaistus."],
+ ["Virėjas","kulin","🍳","Gamina patiekalus restorane."],["Konditeris","kulin","🎂","Kepa tortus ir desertus."],["Viešbučio vadybininkas","kulin","🏨","Rūpinasi svečiais ir komanda."],
+ ["Treneris","sport","🏋️","Treniruoja žmones ir komandas."],["Kineziterapeutas","sport","🦵","Padeda atsigauti po traumų."],["Sporto renginių organizatorius","sport","🏟️","Organizuoja varžybas ir renginius."],
+ ["Veterinaras","vet","🐾","Gydo gyvūnus."],["Zoologijos sodo prižiūrėtojas","vet","🦒","Rūpinasi egzotiniais gyvūnais."],["Gyvūnų elgsenos specialistas","vet","🐕","Padeda suprasti gyvūnų elgesį."]];
+function jobOrder(){if(S.jobOrder)return S.jobOrder;const pri=(S.sug||[]).concat(S.ftried||[]);const idx=JOBS.map((j,i)=>i);
+ idx.sort((a,b)=>{const pa=pri.includes(JOBS[a][1])?0:1,pb=pri.includes(JOBS[b][1])?0:1;return pa-pb||((a*7)%JOBS.length)-((b*7)%JOBS.length);});S.jobOrder=idx;return idx;}
+function jobVotes(){return S.jobs||(S.jobs={});}
+function jobFieldScore(fid){const v=jobVotes();let s=0;JOBS.forEach((j,i)=>{if(j[1]===fid&&v[i])s+=v[i];});return s;}
+VW.cards=()=>{const ord=jobOrder();const v=jobVotes();const left=ord.filter(i=>v[i]==null);const n=JOBS.length-left.length;
+ if(!left.length||S.cardsDone)return cardsSummary();
+ const j=JOBS[left[0]];
+ return header("Profesijų kortelės",S.started?"home":null)+'<div class="gbar"><div style="width:'+(n/JOBS.length*100)+'%"></div></div><div class="content">'+
+ '<div class="jobc"><span class="jobE">'+j[2]+'</span><h2 style="margin:0">'+j[0]+'</h2><p style="margin:0">'+j[3]+'</p><span class="muted small">'+FB(j[1]).name+'</span></div>'+
+ '<div class="jobbtns"><button type="button" class="vb big" data-job="'+left[0]+'" data-v="-1" aria-label="Ne man">👎</button><button type="button" class="vb big" data-job="'+left[0]+'" data-v="0" aria-label="Nežinau">🤷</button><button type="button" class="vb big" data-job="'+left[0]+'" data-v="1" aria-label="Įdomu">👍</button></div>'+
+ '<p class="muted small" style="margin:0;text-align:center">'+n+' iš '+JOBS.length+(n>=8?' · <button class="btn text" type="button" data-act="cardsStop" style="padding:0;width:auto;font-size:inherit">Rezultatai</button>':'')+'</p></div>'+(S.started?tabbar():'');};
+function cardsSummary(){const sc=FIELDS.map(f=>({f,s:jobFieldScore(f.id)})).filter(x=>x.s!==0).sort((a,b)=>b.s-a.s);const v=jobVotes();const ups=Object.keys(v).filter(i=>v[i]===1).map(i=>JOBS[i]);
+ return header("Ką parodė kortelės",S.started?"home":null)+'<div class="content">'+
+ (sc.length?'<div class="card"><h3>Sritys pagal tavo 👍</h3>'+sc.slice(0,4).map(x=>'<div class="kv"><span>'+x.f.name+'</span>'+(x.s>0?"+":"")+x.s+'</div>').join("")+'</div>':'<p class="empty">Dar mažai atsakymų.</p>')+
+ (ups.length?'<div class="chips" style="flex-wrap:wrap">'+ups.map(j=>'<span class="chip">'+j[2]+' '+j[0]+'</span>').join("")+'</div>':'')+
+ '<p class="muted small" style="margin:0">Tai patikslina Stepo siūlymus. Kaip CareerExplorer: spėjimas tikrinamas tavo reakcijomis.</p>'+
+ '<button class="btn ghost" type="button" data-act="cardsMore">Daugiau kortelių</button></div>'+(S.started?tabbar():'');}
+const _fieldScoreV10=fieldScore;
+fieldScore=function(f){return _fieldScoreV10(f)+jobFieldScore(f.id)*4;};
+
+/* ---------- užduotys: be dienos ribos ---------- */
+function taskCard(){
+ if(!S.field)return '<div class="card me" id="field-card"><h3>Pasirink sritį</h3><button class="btn" type="button" data-go="fpick">Pasirinkti</button></div>';
+ const f=FB(S.field);const t=nextFT(f.id);const pd=periodDone();
+ const head='<div class="row" style="justify-content:space-between;align-items:center"><p class="kicker me" style="flex:1">'+f.name+'</p><span class="small" style="flex:none;display:flex;align-items:center;gap:4px;font-weight:600;color:'+(pd?"#B45309":"var(--muted)")+'">'+streakIcon(18,pd)+(pd?"Liepsnelė dega":Math.min(S.weekTasks,periodTarget())+"/"+periodTarget())+'</span></div>';
+ if(!t)return '<div class="card me" id="field-card">'+head+'<p style="margin:0">Visas užduotis atlikai!</p><button class="btn ghost" type="button" data-go="fpick">Kita sritis</button></div>';
+ return '<div class="card me" id="field-card">'+head+'<span class="ttype">'+TT[t.type]+'</span><p style="margin:0;font-weight:600">'+esc(ftTitle(t,f))+'</p>'+
+ '<button class="btn" type="button" data-act="startFT">'+(t.type==="check"?"Atsakyti":pd?"Dar viena":"Pradėti")+'</button></div>';}
+
+/* ---------- PRADŽIA: užduotis + kortelės + balsai ---------- */
+function homeLine(){if(!S.field)return "Pasirink sritį ir pradėk.";const r=g5();if(periodDone())return "Liepsnelė dega! Gali tęsti arba pažaisti kortelėmis.";return "Užduotis laukia – apie 2 min.";}
+VW.home=()=>{const pd=periodDone();const n=doneFieldTasks();const nJ=Object.keys(jobVotes()).length;
+ return header("Labas, "+esc(nm()),null,'<button class="streak'+(pd?" lit":"")+'" type="button" data-act="streakInfo" aria-label="Liepsnelė: '+S.streak+'">'+streakIcon(28,pd)+'<span>'+S.streak+'</span></button><button class="avatar-btn" type="button" data-go="profile" aria-label="Profilis">'+esc(nm().charAt(0).toUpperCase())+'</button>')+'<div class="content">'+
+ '<div class="hello" style="grid-template-columns:48px 1fr"><span>'+mascot(48,true)+'</span><div class="bubble"><p style="margin:0">'+homeLine()+'</p></div></div>'+
+ taskCard()+
+ '<div class="hubs">'+
+  '<button class="hub ac" type="button" data-go="cards"><span class="ic" style="font-size:1.2rem">🃏</span><span><b>Profesijų kortelės</b><small>'+(nJ?nJ+" iš "+JOBS.length:"Po vieną, greitai")+'</small></span><span class="cnt"></span></button>'+
+  '<button class="hub me" type="button" data-go="voices"><span class="ic" style="font-size:1.1rem">▶</span><span><b>Žmonių balsai</b><small>60 s vaizdo įrašai</small></span><span class="cnt"></span></button>'+
+ '</div>'+
+ (n>=3&&!S.goal?'<button class="card goalc k-'+STEPS[S.step-1].k+'" type="button" data-act="startGoal" style="text-align:left;cursor:pointer"><p class="kicker">Atsirakino</p><b>Laikas didžiajam tikslui</b><span class="muted small">Mano kelias, Apie mane, tikslas su data</span></button>':'')+
+ (S.goal?'<button class="card goalc k-'+STEPS[S.step-1].k+'" id="goal-card" type="button" data-go="plan" style="text-align:left;cursor:pointer"><p class="kicker">Tikslas</p><p style="margin:0;font-weight:600">'+esc(S.goal.text)+'</p><div class="pbar"><div style="width:'+Math.round(stepDone()/stepParts().length*100)+'%"></div></div></button>':'')+
+ (!unlPath()?'<div class="lockline">'+ICON.lock+' Mano kelias – po 3 užduočių ('+Math.min(3,n)+'/3)</div>':
+ '<div class="hubs"><button class="hub st" type="button" data-act="openStudiesTop"><span class="ic">'+ICON.cap+'</span><span><b>'+(uniLocked()?"Mokyklos":"Studijos")+'</b><small>'+(uniLocked()?"Profesinės":"Pagal tave")+'</small></span><span class="cnt"></span></button><button class="hub me" type="button" data-go="field"><span class="ic">'+ICON.compass+'</span><span><b>Mano sritis</b><small>'+(S.field?FB(S.field).name:"")+'</small></span><span class="cnt"></span></button></div>')+
+ '</div>'+tabbar();};
+
+/* ---------- MANO SRITIS: tau svarbu + DI ---------- */
+const _fieldV11=VW.field;
+VW.field=()=>{if(!S.field)return VW.fpick();const f=FB(S.field);const w=whyLine(f);
+ return _fieldV11().replace('<div class="list">','<div class="card"><p class="kicker">Tau svarbu</p><p style="margin:0">'+(w||"🧭 "+MEANING[f.id])+'</p><p class="kicker" style="margin-top:6px">DI ir ši sritis</p><p style="margin:0">'+AIF[f.id]+'</p></div><div class="list">');};
+
+/* ---------- Stepas su tikru DI (kai veikia Claude artefakte) ---------- */
+let AI=null;
+(async()=>{try{if(window.claude&&typeof window.claude.use==="function"){AI=await window.claude.use("sample");if(AI&&S.screen==="chat")render();}}catch(e){AI=null;}})();
+function aiContext(){const r=g5();return "Mokinio kontekstas: "+S.grade+" klasė; vardas "+nm()+"; bandoma sritis: "+(S.field?FB(S.field).name:"nėra")+
+ "; patikusios sritys: "+(S.sug||[]).filter(id=>(S.vote||{})[id]===1).map(id=>FB(id).name).join(", ")+"; tipas: "+ARCH[r.arch][0]+(r.val?"; svarbiausia: "+VAL[r.val][0]:"")+(r.ai?"; DI požiūris: "+AISTANCE[r.ai]:"")+
+ "; atliktos užduotys: "+doneFieldTasks()+(S.goal?"; tikslas: "+S.goal.text:"")+".";}
+const AI_RULES="Tu esi Stepas – Future Step programėlės DI pagalbininkas 16–18 metų mokiniams Lietuvoje. Atsakyk ta kalba, kuria klausiama (dažniausiai lietuviškai), draugiškai ir trumpai: iki 3 sakinių. Sprendimą visada priima mokinys. Jei nežinai – taip ir sakyk, nesugalvok skaičių. Stojimas į Lietuvos aukštąsias ir profesines mokyklas vyksta per LAMA BPO, brandos egzaminus organizuoja NŠA. Algas vadink apytikslėmis. Jei mokinys užsimena apie savižudybę, savęs žalojimą ar smurtą – švelniai nukreipk į Vaikų liniją 116 111, Jaunimo liniją 8 800 28888 arba 112. Gali pasiūlyti iki 2 sričių iš sąrašo: "+FIELDS.map(f=>f.id+"="+f.name).join(", ")+". Atsakyk TIK JSON: {\"text\":\"...\",\"fields\":[\"id\"]}.";
+async function respondAI(text){S.typing=true;render();scrollChat();
+ const hist=S.chat.slice(-8).filter(m=>m.t).map(m=>({role:m.who==="me"?"user":"assistant",content:m.t}));
+ if(!hist.length||hist[hist.length-1].role!=="user")hist.push({role:"user",content:text});
+ hist[hist.length-1]={role:"user",content:AI_RULES+"\n"+aiContext()+"\n\nMokinys: "+hist[hist.length-1].content};
+ try{const r=await AI(hist,{modelTier:"quick",cache:false});let t=(r&&r.text)||"";let out={text:t,fields:[]};const m=t.match(/\{[\s\S]*\}/);if(m){try{out=JSON.parse(m[0]);}catch(e){}}
+  const cards=(out.fields||[]).filter(id=>FIELDS.some(f=>f.id===id)).slice(0,2).map(id=>({type:"field",id}));
+  S.typing=false;S.chat.push({who:"ai",t:String(out.text||t).slice(0,700),cards,ai:true});render();scrollChat();}
+ catch(e){S.typing=false;render();respondV9(text);}}
+function respond(text){const nn=norm(text);if(CRISIS.test(nn)||!AI||!S.aiConsent)return respondV9(text);respondAI(text);}
+const _chatV12=VW.chat;VW.chat=()=>{const h=_chatV12();return AI?h.replace(/<h2>([^<]*)<\/h2>/,'<h2>$1 <span class="pill ok" style="font-size:.7rem;vertical-align:middle">Tikras DI</span></h2>'):h;};
+
+function gameTop(){const c={},w={};(S.game||[]).forEach(x=>{if(x){c[x.f]=(c[x.f]||0)+1;w[x.f]=(w[x.f]||0)+(x.p?1:.6);}});return Object.keys(c).map(id=>({f:FB(id),n:c[id],w:w[id],picks:S.game.filter(x=>x&&x.f===id).map(x=>x.t)})).sort((a,b)=>b.w-a.w||b.n-a.n);}
+
 /* ---------- render & events ---------- */
 const TOUR=[[".hello","Labas! Aš Stepas. Čia visada rasi vieną sakinį – ką daryti toliau."],["#field-card","Tavo užduotis. Viena per kartą, apie 2 minutes."],[".tabbar","Kiti skyriai atsirakins palaipsniui. Iki pasimatymo!"]];
 function drawTour(){const st=TOUR[S.tour];const app=$("#app");const ar=app.getBoundingClientRect();
@@ -2240,7 +2372,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||
  if(d.gopt){e.stopImmediatePropagation();const g=GAME[S.game.length];const o=g[+d.gopt];S.game.push({f:o[1],t:o[0]});if(S.game.length>=GAME.length){if(!S.gameDone){S.gameDone=true;S.sparks+=50;}go("gameRes");}else render();return;}
  if(d.gpick){e.stopImmediatePropagation();S.pendingField=d.gpick;if(S.started&&S.name){pickField(d.gpick);}else go("register");return;}
 },true);
-function respond(text){const n=norm(text);
+function respondV9(text){const n=norm(text);
  if(CRISIS.test(n)){aiSay({t:CRISIS_MSG});return;}
  if(/^(labas|sveik|hey|hi|hello|labukas|laba diena)\b/.test(n)&&n.length<25){aiSay({t:"Labas! Aš Stepas. Galiu pasiūlyti sritis, veiklas ir mokyklas, atsakyti apie stojimą ar atlyginimus. Ko nori sužinoti?"});return;}
  if(/kas tu|kas esi|who are you/.test(n)){aiSay({t:"Esu Stepas, Future Step DI pagalbininkas. Padedu išbandyti sritis ir rasti mokyklą ar studijas. Sprendimus priimi tu."});return;}
@@ -2272,7 +2404,7 @@ Object.assign(ACT,{
  google(){S.name=S.name||"Ieva";S.email=S.email||"ieva@gmail.com";go("setup");toast("Prototipe Google prisijungimas imituojamas.");},
  reg2(){if(!S.schoolId){toast("Pasirink mokyklą iš sąrašo.");return;}if(!$("#f-priv").checked){toast("Pažymėk, kad susipažinai su privatumo politika.");return;}
    S.privacy=true;S.step=stepOfGrade(S.grade);S.startStep=S.step;S.sview=uniLocked()?"prof":"prog";S.mini={after:[],tried:[]};S.portfolio=[];S.firstFlow=true;go("mini");},
- miniDone(){const m=S.mini;if(!(m.after||[]).length||!m.study||!m.know){toast("Atsakyk į pirmus tris klausimus.");return;}
+ miniDone(){const m=S.mini;if(!(m.after||[]).length||!m.know){toast("Atsakyk į pirmus du klausimus.");return;}
    if(S.grade!=="10"&&!S.subjects.length){toast("Pažymėk bent vieną dalyką.");return;}
    S.miniDone=true;S.started=true;S.step=stepOfGrade(S.grade);S.startStep=S.step;
    if(S.grade==="10"){S.fast=false;S.goal=null;go("goal");return;}
@@ -2394,6 +2526,34 @@ function jump11(id){
  if(id==="sLesson"){jump("sHome");go("sLesson");return true;}
  return false;}
 
+/* ---------- v12 actions ---------- */
+Object.assign(ACT,{
+ startGame(){S.g5=[];S.game=[];S.gameDone=false;S.sug=null;S.vote={};S.disliked=[];go("game");},
+ startFT(){if(!S.field){go("fpick");return;}const t=nextFT(S.field);if(!t){go("field");return;}
+   if(!(t.type==="proj"&&S.tAns&&S.tAns.steps)&&!(t.type==="chal"&&S.tAns&&S.tAns.acc))S.tAns={};go("ftask");},
+ shareArch(){const r=g5();const A=ARCH[r.arch];const txt="Mano Future Step tipas: "+A[0]+" "+A[1]+". O tavo?";
+   try{navigator.clipboard.writeText(txt).then(()=>toast("Nukopijuota – įklijuok draugui."),()=>toast(txt));}catch(e){toast(txt);}},
+ cardsStop(){S.cardsDone=true;render();},
+ cardsMore(){S.cardsDone=false;const v=jobVotes();if(Object.keys(v).length>=JOBS.length){S.jobs={};S.jobOrder=null;}render();}
+});
+const _reg2V11=ACT.reg2;
+ACT.reg2=function(){if(!$("#f-priv").checked){toast("Pažymėk sutikimą su privatumo politika.");return;}_reg2V11.apply(this,arguments);S.g5=[];S.game=[];S.plan="premium";render();};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".phone"))return;const d=t.dataset;const stop=()=>e.stopImmediatePropagation();
+ if(d.g5){stop();const i=(S.g5||[]).length;const o=GAME[i][+d.g5];S.g5=(S.g5||[]).concat([o]);
+   S.game=(S.game||[]).concat([{f:o[1],t:o[0],p:1},{f:o[2],t:o[0]}]);
+   if(S.g5.length>=GAME.length){S.gameDone=true;S.sug=null;go("gameRes");}else render();return;}
+ if(d.job!=null&&d.v!=null&&t.classList.contains("vb")){stop();jobVotes()[+d.job]=+d.v;const n=Object.keys(jobVotes()).length;if(n===8||n===JOBS.length)S.cardsDone=true;render();return;}
+},true);
+(function(){const ps=document.getElementById("planSwitch");if(ps&&ps.parentElement)ps.parentElement.style.display="none";})();
+function jump12(id){
+ if(id==="game"){S.role="student";if(!S.name)S.name="Ieva";S.started=false;S.g5=[];S.game=[];S.gameDone=false;S.sug=null;go("game");return true;}
+ if(id==="gameRes"){S.role="student";if(!S.name)S.name="Ieva";S.started=false;S.g5=GAME.map((g,i)=>g[1+(i%4)]);S.game=[];S.g5.forEach(o=>{S.game.push({f:o[1],t:o[0],p:1},{f:o[2],t:o[0]});});S.gameDone=true;S.sug=null;S.vote={};S.disliked=[];go("gameRes");return true;}
+ if(id==="cards"){S.role="student";needUser();needField();S.jobs={};S.jobOrder=null;S.cardsDone=false;go("cards");return true;}
+ if(id==="cardsRes"){S.role="student";needUser();needField();S.jobs={};JOBS.forEach((j,i)=>{if(i<12)S.jobs[i]=["vers","it","diz"].includes(j[1])?1:i%3===0?-1:0;});S.cardsDone=true;go("cards");return true;}
+ if(id==="chatAI"){S.role="student";needUser();needField();S.aiConsent=true;go("chat");return true;}
+ return false;}
+try{window.__g5all=()=>{const arch={},first={},third=new Set();for(let n=0;n<1024;n++){const pick=[];let x=n;for(let q=0;q<5;q++){pick.push(GAME[q][1+(x%4)]);x=Math.floor(x/4);}S.g5=pick;S.game=[];pick.forEach(o=>S.game.push({f:o[1],p:1},{f:o[2]}));const r=g5();arch[r.arch]=(arch[r.arch]||0)+1;const t=gameTop();first[t[0].f.id]=(first[t[0].f.id]||0)+1;t.slice(0,3).forEach(z=>third.add(z.f.id));}return JSON.stringify({arch,first,inTop3:[...third]});};}catch(e){}
+
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,a[data-act]");if(!t||!t.closest(".phone,#jump"))return;
  if(t.dataset.tour){const v=t.dataset.tour;if(v==="next"){S.tour++;render();}else{S.tour=null;S.tourDone=true;if(v==="end"){go(afterTour());}else render();}return;}
@@ -2421,18 +2581,18 @@ document.addEventListener("submit",e=>{
  if(e.target.id==="replyForm"){e.preventDefault();const v=$("#replyIn").value.trim();if(!v)return;const th=S.threads.find(x=>x.id===e.target.dataset.id);th.msgs.push({me:true,t:v,time:"Dabar"});if(th.id==="mine"&&S.myMsgs.length)S.myMsgs[0].reply=v;render();const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;return;}
  if(e.target.id!=="chatForm")return;e.preventDefault();const v=$("#chatIn").value;send(v);});
 
-const JUMPS=[["#","Pirmas kartas (~1 min)"],["register","Registracija"],["setup","Klasė"],["game","60 s žaidimas"],["gameRes","3 sritys: 👍 / 👎"],["g10_tour","Pradžia + trumpas turas"],
- ["#","Pradžia (1-a diena)"],["home","Pradžia"],["g10_ftask_sit","Užduotis"],["g10_ftask_check","Ar dar patinka?"],["timeSkip","Prasukti laiką (+1 diena)"],["voices","Žmonių balsai (60 s)"],["chat","Stepas"],["profile","Profilis"],["parents","Tėvams"],
+const JUMPS=[["#","Pirmas kartas (~1 min)"],["register","Registracija"],["setup","Klasė"],["game","60 s žaidimas"],["gameRes","Rezultatas: tipas + 3 sritys"],["g10_tour","Pradžia + trumpas turas"],
+ ["#","Pradžia (1-a diena)"],["home","Pradžia"],["g10_ftask_sit","Užduotis"],["g10_ftask_check","Ar dar patinka?"],["timeSkip","Prasukti laiką (+1 diena)"],["cards","Profesijų kortelės"],["cardsRes","Kortelių rezultatas"],["voices","Žmonių balsai (60 s)"],["chat","Stepas"],["chatAI","Stepas su tikru DI"],["profile","Profilis"],["parents","Tėvams"],
  ["#","Atsirakina po 3 užduočių"],["g10_mini","Mini testas"],["g10_goal","Didysis tikslas"],["g10_goalClar","Stepas tikslina tikslą"],["plan","Mano kelias"],["g10_about","Apie mane (4 stulpeliai)"],["g10_results","Ką supratau"],["g10_field","Mano sritis"],["g11_acts","Veiklos gyvai"],
  ["#","Atsirakina po realaus iššūkio"],["g10_ftask_chal","Realus iššūkis"],["folio","Aplankas"],["progress","Ženkliukai"],
  ["#","🌱 10 klasė"],["g10_subjects","Dalykai (A ar B)"],["g10_studies","Profesinės mokyklos"],["g10_pinst","Profesinė mokykla"],
  ["#","🌿 11 klasė"],["g11_mini","Mini testas"],["g11_start","Nuo kur pradėti"],["g11_fpick","Sritys pagal dalykus"],["g11_act","Veiklos aprašas"],["g11_reflect","Apmąstymas po veiklos"],["g11_specs","Specialistai"],["g11_ftask_adv","Sunkesnė užduotis"],["g11_ftask_lang","Profesijos kalba"],["g11_ftask_proj","Mini projektas"],["g11_exams","Brandos egzaminai"],
  ["#","🌳 12 klasė"],["g12_fast","Greitasis režimas"],["g12_studies","Studijos"],["g12_study","Programa"],["g12_inst","Universitetas"],["g12_abroad","Užsienis"],["g12_calendar","Datos"],["g12_admplan","Stojimo planas"],["g12_cv","CV ir motyvacinis"],["g12_step4","Po stojimų: Įsikurk"],["g12_housing","Būstas"],["g12_mates","Kursiokai"],
- ["#","Kita"],["week","Savaitės santrauka"],["goalDone","Tikslas pasiektas"],["vacMode","Atostogos"],["plans","Planai"],["crisis","Pagalba krizėje"],["langEN","Kalba: EN / LT"],
+ ["#","Kita"],["week","Savaitės santrauka"],["goalDone","Tikslas pasiektas"],["vacMode","Atostogos"],["crisis","Pagalba krizėje"],["langEN","Kalba: EN / LT"],
  ["#","Karjeros specialistas"],["sLogin","Prisijungimas"],["sHome","Apžvalga"],["sLesson","Paruošta pamoka"],["sPupils","Mokiniai"],["sPupil","Mokinio profilis"]];
 $("#jump").innerHTML=JUMPS.map(j=>j[0]==="#"?'<p class="label" style="margin:10px 0 2px 10px">'+j[1]+'</p>':'<button type="button" data-j="'+j[0]+'">'+j[1]+'</button>').join("");
 function jump(id){
- closeSheet();S.tour=null;if(jump11(id))return;if(jump10(id))return;if(jump7(id))return;
+ closeSheet();S.tour=null;if(jump12(id))return;if(jump11(id))return;if(jump10(id))return;if(jump7(id))return;
  const specScreens=["sLogin","sHome","sCons","sMsgs","sPupils","sPupil","sCal"];
  if(specScreens.includes(id)){ if(id==="sLogin"){S.role="student";go("sLogin");return;} S.role="spec";
    if(id==="sCal"){S.efilter="Visi";go("calendar");return;} if(id==="sPupil"){go("sPupil",{id:0});return;} go(id);return;}
