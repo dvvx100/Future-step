@@ -2301,33 +2301,41 @@ function gqDeadline(){const w=gqGet("when").c[0]||"Per mėnesį";const now=new D
 function gpTime(){const a=gqGet("time");const f=a.c[0]||"2–3× per savaitę";const m=parseInt(a.c2)||20;const per={"1× per savaitę":1,"2–3× per savaitę":2.5,"Beveik kasdien":5}[f]||2;
  const wk=Math.round(per*m/5)*5;return {m,f,label:f+" po "+m+" min. (≈"+(wk>=60?(Math.round(wk/6)/10).toString().replace(".",",")+" val.":wk+" min.")+" per savaitę)"};}
 
-/* plano žingsniai pagal paprastas taisykles */
+/* plano žingsniai pagal paprastas taisykles: 1 etapas – iki 4 savaičių */
+function gpHorizon(){const dd=gqDeadline();return {weeks:Math.min(dd.weeks,4),staged:dd.weeks>5,total:dd.weeks};}
 function gpSteps(){const how=gqGet("how").c.map(gqClean);const hard=gqGet("hard").c;const lk=gqGet("likes");const tried=gqGet("tried").c;
- const g=gqVal("goal").toLowerCase();const fid=gqField()||S.field;const fn=fid&&FB(fid)?FB(fid).name:"";const dd=gqDeadline();const tm=gpTime();
+ const g=gqVal("goal").toLowerCase();const fid=gqField()||S.field;const fn=fid&&FB(fid)?FB(fid).name:"";const tm=gpTime();const hz=gpHorizon();
  const noTravel=hard.some(x=>/nuvykti/.test(x)),noStart=hard.some(x=>/pradėti/.test(x)),little=hard.some(x=>/Mažai laiko/.test(x));
  const noTalk=lk.d.includes("Kalbėti prieš kitus")||lk.d.includes("Dirbti su žmonėmis");
  const P={
-  practice:{e:"📝",t:"Atlik 2 užduotis – kaip atrodo darbas"+(fn?" („"+fn+"“)":""),why:"mėgsti praktiką",auto:()=>doneFieldTasks()>=2},
-  self:{e:"🃏",t:"Peržiūrėk 10 profesijų kortelių ir pažymėk 👍 / 👎",why:"mėgsti ieškoti pats",auto:()=>Object.keys(jobVotes()).length>=10},
-  video:{e:"▶️",t:"Pažiūrėk 2 studentų ir specialistų įrašus",why:"mėgsti trumpus įrašus"},
-  talk:noTalk?{e:"✉️",t:"Parašyk vieną klausimą studentui ar specialistui",why:"raštu, nes kalbėti nepatiko"}:{e:"🗣️",t:"Užsirašyk į 10 min. pokalbį su studentu",why:"mėgsti kalbėtis"},
-  live:noTravel?{e:"💻",t:"Išbandyk veiklą nuotoliu: seminarą ar projektą namie",why:"sakei, kad sunku nuvykti"}:{e:"🛠️",t:"Išbandyk vieną veiklą gyvai: būrelį ar atvirų durų dieną",why:"mėgsti praktiką"}
+  practice:{e:"📝",t:"Atlik 2 užduotis – kaip atrodo darbas"+(fn?" („"+fn+"“)":""),m:5,why:"mėgsti praktiką",auto:()=>doneFieldTasks()>=2},
+  self:{e:"🃏",t:"Peržiūrėk 10 profesijų kortelių ir pažymėk 👍 / 👎",m:10,why:"mėgsti ieškoti pats",auto:()=>Object.keys(jobVotes()).length>=10},
+  video:{e:"▶️",t:"Pažiūrėk 2 studentų ir specialistų įrašus",m:5,why:"mėgsti trumpus įrašus"},
+  talk:noTalk?{e:"✉️",t:"Parašyk vieną klausimą studentui ar specialistui",m:10,why:"raštu, nes kalbėti nepatiko"}:{e:"🗣️",t:"Užsirašyk į 10 min. pokalbį su studentu",m:15,why:"mėgsti kalbėtis"},
+  live:noTravel?{e:"💻",t:"Išbandyk veiklą nuotoliu: seminarą ar projektą namie",m:45,why:"sakei, kad sunku nuvykti"}:{e:"🛠️",t:"Išbandyk vieną veiklą gyvai: būrelį ar atvirų durų dieną",m:60,why:"mėgsti praktiką"},
+  chat:{e:"💬",t:"Užduok Stepui 3 klausimus apie "+(fn?"„"+fn+"“":"tau įdomią sritį"),m:10,why:"greitas būdas sužinoti daugiau"},
+  reflect:{e:"✍️",t:"Užsirašyk 3 dalykus, kurie patiko, ir 1, kuris ne",m:10,why:"taip matysi, kas tau tinka"}
  };
- let order=[];how.forEach(h=>{if(/praktin/.test(h))order.push("practice","live");else if(/Kalbėdamasis/.test(h))order.push("talk");else if(/Savarankiškai/.test(h))order.push("self");else if(/įrašus/.test(h))order.push("video");});
+ let order=[];how.forEach(h=>{if(/praktin/.test(h))order.push("practice","live");else if(/Kalbėdamasis/.test(h))order.push("talk");else if(/Savarankiškai/.test(h))order.push("self","chat");else if(/įrašus/.test(h))order.push("video");});
  if(lk.l.includes("Dirbti su žmonėmis")&&!order.includes("talk"))order.push("talk");
  const late=[];if(tried.includes("Būrelis")||tried.includes("Projektas"))late.push("live");if(tried.includes("Pokalbis su žmogumi"))late.push("talk");if(tried.includes("Ieškojau internete"))late.push("self");if(lk.d.includes("Dirbti vienam"))late.push("self");
- ["practice","self","video","talk","live"].forEach(k=>{if(!order.includes(k)&&!late.includes(k))order.push(k);});late.forEach(k=>{if(!order.includes(k))order.push(k);});
- if(late.length)late.forEach(k=>{if(!how.length||!order.slice(0,2).includes(k))P[k]=Object.assign({},P[k],{why:"kažkas naujo – panašų jau bandei"});});
- const n=Math.max(3,({"Per 2 savaites":4,"Per mėnesį":5}[dd.w]||6)-(little?1:0));
+ ["practice","self","video","talk","reflect","chat","live"].forEach(k=>{if(!order.includes(k)&&!late.includes(k))order.push(k);});late.forEach(k=>{if(!order.includes(k))order.push(k);});
+ late.forEach(k=>{if(order.indexOf(k)>1)P[k]=Object.assign({},P[k],{why:"kažkas naujo – panašų jau bandei"});});
+ const per={"1× per savaitę":1,"2–3× per savaitę":2.5,"Beveik kasdien":5}[tm.f]||2;
+ const n=Math.max(3,Math.min(7,Math.round(hz.weeks*per*.6)+2)-(little?1:0));
  const first={e:"🧩",t:"Trumpa pažintis su Stepu – 5 klausimai",m:3,why:noStart?"pradedam nuo lengviausio":"kad pasiūlyčiau sritis",auto:()=>!!S.gameDone};
- const spec=[];if(/dalyk/.test(g))spec.push({e:"📚",t:"Palygink du dalykų rinkinius: A ar B",why:"tavo tikslas – dalykai"});
- else if(/stoti|stoj|studij/.test(g))spec.push({e:"🎓",t:"Palygink 2 studijų programas",why:"tavo tikslas – stojimas"});
- if(gqGet("when").dl)spec.push({e:"📅",t:"Pasižymėk terminą – paskutinę savaitę palik atsargai",why:"yra terminas"});
- const last={e:"🏁",t:"Pasitikrink: „"+(gqVal("done")||"Tikslas pasiektas")+"“",why:"taip žinosi, kad tikslas pasiektas"};
+ const spec=[];if(/dalyk/.test(g))spec.push({e:"📚",t:"Palygink du dalykų rinkinius: A ar B",m:20,why:"tavo tikslas – dalykai"});
+ else if(/stoti|stoj|studij/.test(g))spec.push({e:"🎓",t:"Palygink 2 studijų programas",m:20,why:"tavo tikslas – stojimas"});
+ if(gqGet("when").dl)spec.push({e:"📅",t:"Pasižymėk terminą – paskutinę savaitę palik atsargai",m:5,why:"yra terminas"});
+ const last=hz.staged?{e:"🔁",t:"Aptark pirmą etapą su Stepu ir sudarykite kitą",m:10,why:"iki tikslo dar "+hz.total+" sav., todėl planuojam etapais"}
+  :{e:"🏁",t:"Pasitikrink: „"+(gqVal("done")||"Tikslas pasiektas")+"“",m:10,why:"taip žinosi, kad tikslas pasiektas"};
+ if(little)order=order.filter(k=>P[k].m<=15).concat(order.filter(k=>P[k].m>15));
  const mid=order.slice(0,Math.max(0,n-2-spec.length)).map(k=>P[k]);
  const list=[first].concat(mid.slice(0,1),spec,mid.slice(1),[last]).map(x=>Object.assign({},x));
- list.forEach((x,j)=>{x.m=Math.min(x.m||tm.m,little?15:99);x.w=1+Math.floor(j*dd.weeks/list.length);});
+ list.forEach((x,j)=>{x.w=1+Math.floor(j*hz.weeks/list.length);});
  return list;}
+function gpLoad(st){const hz=gpHorizon();const tm=gpTime();const per={"1× per savaitę":1,"2–3× per savaitę":2.5,"Beveik kasdien":5}[tm.f]||2;const have=per*tm.m;const need=Math.round(st.reduce((a,x)=>a+x.m,0)/hz.weeks/5)*5;
+ return '<span class="muted small">📆 '+(hz.staged?'1 etapas – pirmos '+hz.weeks+' sav. ':'')+'Plane ~'+Math.max(5,need)+' min. per savaitę'+(need>have*1.1?' – šiek tiek daugiau nei planavai':'')+'</span>';}
 function gpOk(st){const d=S.gpDone||{};return st.map((x,j)=>x.auto?x.auto():!!d[j]);}
 
 /* bendri elementai */
@@ -2380,7 +2388,7 @@ VW.gassume=()=>{const app=!!S.gpFrom;
 /* 3b. Pradinis planas */
 function gpBody(app){const st=gpSteps();const ok=gpOk(st);
  return '<div class="card gpc"><p class="kicker">Tikslas · '+gqDeadline().label+'</p><p style="margin:0;font-weight:600;font-size:1.05rem">'+esc(gqVal("goal"))+'</p>'+
- '<span class="muted small">🏁 Pasieksi, kai: '+esc(lcFirst(gqVal("done")))+'</span><span class="muted small">⏱️ '+gpTime().label+'</span></div>'+
+ '<span class="muted small">🏁 Pasieksi, kai: '+esc(lcFirst(gqVal("done")))+'</span><span class="muted small">⏱️ Tavo laikas: '+gpTime().label+'</span>'+gpLoad(st)+'</div>'+
  '<ol class="gps">'+st.map((x,j)=>'<li class="gpi'+(ok[j]?" ok":"")+'" style="animation-delay:'+(j*70)+'ms">'+
   (app&&!x.auto?'<button type="button" class="gpchk" data-gstep="'+j+'" aria-pressed="'+ok[j]+'" aria-label="Pažymėti atliktą">'+(ok[j]?"✓":"")+'</button>':'<span class="gpchk" aria-hidden="true">'+(ok[j]?"✓":"")+'</span>')+
   '<span class="gpt"><span class="gpw">'+x.w+' sav. · ~'+x.m+' min.</span><b>'+x.e+' '+esc(x.t)+'</b><span class="muted small">Kodėl: '+x.why+'</span></span></li>').join("")+'</ol>';}
