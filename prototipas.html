@@ -506,6 +506,16 @@ button.card{font:inherit;color:inherit;width:100%}
 .xprog{display:grid;gap:6px;padding:2px 2px}
 .xcard{display:grid;gap:3px;text-align:left;cursor:pointer}
 @media (prefers-reduced-motion: reduce){.xbuild li,.xbtn{animation:none!important;opacity:1!important}}
+/* v16 */
+[data-new]{animation:swapIn .45s ease}
+@keyframes swapIn{from{opacity:0;transform:translateX(16px);background:var(--act-soft)}to{opacity:1;transform:none}}
+.swapmsg{margin:0;text-align:center;color:var(--muted)}
+.linkbtn{border:0;background:none;padding:4px 2px;font:inherit;font-weight:600;color:var(--actc);text-decoration:underline;cursor:pointer}
+.plustz{display:grid;gap:6px}
+.plustz .x{border:0;background:none;font-size:1rem;color:var(--muted);cursor:pointer;width:36px;height:36px}
+.pcard.single{grid-template-columns:1fr;cursor:default;gap:2px}
+.gradec{min-height:64px}
+@media (prefers-reduced-motion: reduce){[data-new]{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2401,6 +2411,105 @@ const _fseqV15=fseq;
 fseq=function(id){const q=_fseqV15(id).slice();const long=x=>!x||x===CHECK||["chal","proj","lang"].includes(x.type);
  for(let i=0;i<3;i++){if(q[i]&&q[i].type==="chal"){const j=q.findIndex((x,k)=>k>i&&!long(x));if(j>0){const t=q[i];q[i]=q[j];q[j]=t;}}}return q;};
 
+/* ===================== v16: mažiau – kaip konkurentai (pirma vertė, paskui paskyra), 4 skirtukai, ramesnis Plius ===================== */
+/* Eiga: Pasisveikinimas → Klasė → 5 klausimai → Rezultatas → Išsaugok (paskyra + sutikimas) → Pradžia */
+const OB_MAP={2:1,4:2,5:3,1:4};const OB_T=4;
+obTop=function(n,back){const k=OB_MAP[n]||n;const b=back?(back[0]==="@"?'data-act="'+back.slice(1)+'"':'data-go="'+back+'"'):"";
+ return '<header class="top ob-top">'+(back?'<button class="back" type="button" '+b+' aria-label="Atgal">'+ICON.back+'</button>':'<span style="width:36px"></span>')+
+ '<div class="obbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+OB_T+'" aria-valuenow="'+k+'"><div style="width:'+(k/OB_T*100)+'%"></div></div><span class="obn">'+k+' iš '+OB_T+'</span></header>';};
+const _welcomeV16=VW.welcome;VW.welcome=()=>_welcomeV16().replace('data-go="register">Pradėti','data-go="setup">Pradėti')
+ .replace('Nereikia jau dabar žinoti, kuo nori būti.','Nereikia jau dabar žinoti, kuo nori būti.<br><span class="small">Paskyrą susikursi vėliau – kai norėsi išsaugoti rezultatą.</span>');
+const _setupV16=VW.setup;VW.setup=()=>_setupV16().replace('data-go="register"','data-go="welcome"').replace(/<button class="btn" type="button" data-go="privacy">Tęsti<\/button>/,'');
+const _gameV16=VW.game;VW.game=()=>_gameV16().replace('data-go="privacy"','data-go="setup"').replace(/<button class="btn" type="button" data-act="g5next"[^>]*>Tęsti<\/button>/,'<p class="muted small" style="margin:0;text-align:center">Pasirink – pereisime toliau. Grįžti galima rodykle.</p>');
+/* 👎: aiškiai parodoma, kas pakeista, ir galima grąžinti */
+const _gameResV16=VW.gameRes;VW.gameRes=()=>{let h=_gameResV16();const sw=S.swap;
+ if(sw&&FB(sw.to)&&S.sug.includes(sw.to)){h=h.replace('<div class="card vote" ','<div class="card vote" ');
+  h=h.replace(new RegExp('(<div class="card vote(?: up)?")(><div style="flex:1"><b>'+FB(sw.to).name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'</b>)'),'$1 data-new="1"$2');
+  h=h.replace('<button class="btn" type="button" data-act="startLiked"','<p class="small swapmsg" role="status">👎 Vietoj „'+FB(sw.from).name+'“ – „'+FB(sw.to).name+'“. <button class="linkbtn" type="button" data-act="swapUndo">Grąžinti</button></p><button class="btn" type="button" data-act="startLiked"');}
+ return h.replace('Pažymėk bent vieną 👍','Pažymėk 👍 bent vieną sritį');};
+/* Paskyra po rezultato: „Išsaugok savo rezultatą“, sutikimas tame pačiame ekrane */
+const _registerV16=VW.register;VW.register=()=>_registerV16()
+ .replace('data-go="welcome"','data-go="'+(S.gameDone?"gameRes":"welcome")+'"')
+ .replace('<h2 class="obh">Susikurk savo erdvę</h2>','<h2 class="obh">Išsaugok savo rezultatą</h2><p class="muted" style="margin:0">Kad sritys ir užduotys neprapultų.</p>')
+ .replace('<button class="btn" type="button" data-act="reg1">Sukurti paskyrą</button>','<label class="check" for="f-priv"><input id="f-priv" type="checkbox"'+(S.privacy?" checked":"")+'><span>Sutinku su <a href="#" class="link" data-act="policy">privatumo politika</a>. Tu sprendi, kuo dalintis.</span></label><button class="btn" type="button" data-act="regSave">Sukurti paskyrą</button>')
+ .replace('data-act="google"','data-act="googleSave"')
+ .replace(/<p class="muted small" style="margin:0;text-align:center">Registruotis gali mokiniai nuo 14 metų\. <a href="#" class="link" data-act="policy">Privatumo informacija<\/a><\/p>/,'<p class="muted small" style="margin:0;text-align:center">Registruotis gali mokiniai nuo 14 metų.</p>');
+
+/* 4 skirtukai: Pradžia · Mano planas · Stepas · Profilis (aplankas – profilyje) */
+TABS.length=0;TABS.push(["home","Pradžia",ICON.home],["plan","Mano planas",ICON.compass],["chat","Stepas",ICON.chat],["profile","Profilis",ICON.user]);
+["xOffer","xBuild","xPlan","xPlus","xPlusOk"].forEach(k=>{TAB_OF[k]="plan";});TAB_OF.folio="profile";TAB_OF.plans="plan";
+const _planOldV16=VW.plan;
+VW.plan=()=>{if(S.xMade)return VW.xPlan();if(doneFieldTasks()>=3)return VW.xOffer();
+ const n=doneFieldTasks();return header("Mano planas")+'<div class="content">'+sayStepas("Atlik dar "+(3-n)+" "+(3-n===1?"užduotį":"užduotis")+" – tada kartu sudarysime tavo planą.","st-nod")+'<div class="pbar"><div style="width:'+Math.round(n/3*100)+'%"></div></div><button class="btn" type="button" data-act="startFT">Pradėti užduotį</button></div>'+tabbar();};
+function sayStepas(t,anim,sz){sz=sz||52;return '<div class="hello react" style="grid-template-columns:'+sz+'px 1fr"><span>'+stepas(sz,anim||"")+'</span><div class="bubble"><p style="margin:0">'+t+'</p></div></div>';}
+const _profV16=VW.profile;VW.profile=()=>_profV16().replace("Planas: <b>Premium</b>","Planas: <b>Plius</b>").replace("Planas: <b>Nemokamas</b>","Planas: <b>Nemokamas</b>");
+
+/* Planas: trumpiau; Plius rodomas ramiai po lygių, be „Toliau“ spaudimo */
+const _xPlanV16=VW.xPlan;VW.xPlan=()=>{if(!S.xSess)S.xSess=S.sess||1;let h=_xPlanV16();
+ h=h.replace(/<span class="muted small" style="display:block">[^<]{0,200}<\/span><\/span><\/li>/g,'</span></li>');
+ h=h.replace('<p class="muted small" style="margin:4px 0 0">Tai pasiūlymas, ne diagnozė. Kryptį gali pakeisti:</p>','<p class="muted small" style="margin:4px 0 0">Tai tik pasiūlymas. Pakeisti kryptį:</p>');
+ h=h.replace('<span class="muted small">Ši dalis dar kuriama – prototipe rodoma kaip demonstracija.</span>','<span class="muted small">Kuriama · demonstracija</span>');
+ h=h.replace('<button class="btn" type="button" data-go="xPlus">Toliau</button>','<div class="card plustz"><b>'+PLUS_BADGE+' 2 ir 3 lygiai atsirakina su Plius</b><span class="muted small">Tavo planas ir 1 lygis lieka nemokami.</span><button class="btn ghost sm" type="button" data-go="xPlus">Ką gaučiau su Plius?</button></div>');
+ return h;};
+
+/* Plius pasiūlymas: vienas pagrindinis variantas, mėnuo – kaip alternatyva, „Paprašyti tėvų“ */
+VW.xPlus=()=>{const m=S.plusPick==="month";
+ return header("Future Step Plius",S.xMade?"xPlan":"home")+'<div class="content">'+
+ '<h3 style="margin:2px 0 0;font-size:1.2rem">Atrakink 2 ir 3 plano lygius</h3>'+
+ '<ul class="xlist"><li>Išplėstinės DI rekomendacijos ir pasiruošimas kitam žingsniui</li><li>Neriboti Stepo DI pokalbiai (be Plius – 10 per savaitę)</li><li>Gyvi 10 min. pokalbiai su studentais</li></ul>'+
+ '<div class="pcard on single"><b>'+(m?"4,99 € per mėnesį":"29 € už mokslo metus")+'</b><span class="small">'+(m?"Kartojasi kas mėnesį, kol atšauksi. Atšaukti – bet kada nustatymuose.":"Vienas mokėjimas. Automatiškai nepratęsiamas.")+'</span></div>'+
+ '<button class="linkbtn" type="button" data-act="plusToggle" style="justify-self:center">'+(m?"Arba 29 € už mokslo metus":"Arba 4,99 € per mėnesį")+'</button>'+
+ '<button class="btn" type="button" data-act="plusBuy">Atrakinti su Plius</button>'+
+ '<button class="btn ghost" type="button" data-act="askParents">Paprašyti tėvų</button>'+
+ '<button class="btn text" type="button" data-act="plusFree">Tęsti nemokamai</button>'+
+ '<p class="small" style="margin:0;text-align:center">'+DEMO+' Mokėjimas nevyksta. Nemokamai lieka: planas, užduotys, kortelės, įrašai, aplankas.</p></div>'+tabbar();};
+VW.plans=()=>VW.xPlus();
+
+/* Pradžia: progresas, plano kortelė, vienkartinis Plius priminimas kitą kartą atėjus */
+const _xHomeCardV16=xHomeCard;
+xHomeCard=function(){let h=_xHomeCardV16();
+ if(S.xMade&&!plusOn()&&!S.plusDecl&&!S.plusCardOff&&(S.sess||1)>(S.xSess||1))h+='<div class="card plustz"><div class="row" style="justify-content:space-between;align-items:center"><b style="flex:1">'+PLUS_BADGE+' Tavo plano 2 lygis laukia</b><button class="x" type="button" data-act="plusCardOff" aria-label="Uždaryti">✕</button></div><span class="muted small">Išplėstinės rekomendacijos ir daugiau užduočių.</span><button class="btn ghost sm" type="button" data-go="xPlus">Peržiūrėti</button></div>';
+ return h;};
+const _homeV16=VW.home;VW.home=()=>_homeV16().replace(/<div class="lockline">[\s\S]*?<\/div>/,"");
+
+/* Daugiau turinio: profesijų kortelių 33 → 60 */
+JOBS.push(["Kineziterapeutas","med","🦵","Padeda atsigauti po traumų judesiu."],["Farmacininkas","med","💊","Pataria dėl vaistų ir jų vartojimo."],["Greitosios pagalbos medikas","med","🚑","Gelbsti žmones pirmosiomis minutėmis."],
+ ["Mokyklos psichologas","psi","🧠","Padeda mokiniams sunkiu metu."],["Personalo specialistas","psi","🤝","Ieško ir palaiko darbuotojus įmonėje."],["Vartotojų tyrėjas","psi","🔎","Tiria, kaip žmonės naudoja produktus."],
+ ["Žaidimų kūrėjas","it","🎮","Kuria žaidimų mechaniką ir kodą."],["Kibernetinio saugumo specialistas","it","🛡️","Saugo sistemas nuo įsilaužimų."],["Duomenų analitikas","it","📊","Iš skaičių randa atsakymus."],
+ ["Robotikos inžinierius","inz","🤖","Kuria ir programuoja robotus."],["Energetikas","inz","⚡","Rūpinasi elektra ir saulės jėgainėmis."],["Statybos inžinierius","inz","🏗️","Skaičiuoja, kad pastatai būtų tvirti."],
+ ["Rinkodaros specialistas","vers","📣","Sugalvoja, kaip apie produktą sužinotų žmonės."],["Buhalteris","vers","🧾","Tvarko įmonės pinigus ir ataskaitas."],["Startuolio įkūrėjas","vers","🚀","Paverčia idėją verslu."],
+ ["UX dizaineris","diz","📱","Kuria patogias programėles."],["Animatorius","diz","🎞️","Atgaivina piešinius judesiu."],["Fotografas","diz","📷","Pasakoja istorijas nuotraukomis."],
+ ["Notaras","teis","📜","Patvirtina svarbius dokumentus."],["Policijos tyrėjas","teis","🕵️","Aiškinasi nusikaltimų aplinkybes."],["Teisininkas įmonėje","teis","💼","Saugo įmonę nuo teisinių klaidų."],
+ ["Ekologas","bio","🌿","Tiria gamtą ir saugo ją."],["Biotechnologas","bio","🧬","Kuria vaistus ir medžiagas iš gyvų ląstelių."],["Agronomas","bio","🌾","Padeda užauginti daugiau ir sveikiau."],
+ ["Treneris","sport","🏋️","Padeda sportininkams tobulėti."],["Virtuvės šefas","kulin","👨‍🍳","Kuria patiekalus ir vadovauja virtuvei."],["Veterinarijos gydytojas","vet","🐾","Gydo gyvūnus."]);
+
+Object.assign(EN,{"Išsaugok savo rezultatą":"Save your result","Kad sritys ir užduotys neprapultų.":"So your fields and tasks aren't lost.","Mano planas":"My plan","Atrakink 2 ir 3 plano lygius":"Unlock plan levels 2 and 3","Atrakinti su Plius":"Unlock with Plius","Paprašyti tėvų":"Ask a parent","Ką gaučiau su Plius?":"What would I get with Plius?","Grąžinti":"Undo","Peržiūrėti":"View","Tavo plano 2 lygis laukia":"Level 2 of your plan is waiting","Pasirink – pereisime toliau. Grįžti galima rodykle.":"Pick one – we'll move on. Use the arrow to go back."});
+
+/* Trumpesni plano lygiai – po vieną eilutę */
+xLevels=function(P){const on=plusOn();const g=GRADE_NEXT[S.grade]||GRADE_NEXT["11"];const alt=P.alts[0]?FB(P.alts[0]).name:"kita sritis";
+ const jobs=JOBS.filter(j=>j[1]===P.dir).slice(0,2).map(j=>j[0].toLowerCase());
+ const st=on?'<span class="xlvst on">Atrakinta (demonstracija)</span>':'<span class="xlvst plus">Atsirakina su Plius</span>';
+ return '<p class="section-title" style="margin:6px 0 0">Plano lygiai</p><ol class="xlvmap">'+
+ '<li class="xlv done"><span class="xlvn">✓</span><div><div class="xlvh"><b>1. Atrask</b><span class="xlvst ok">Atlikta</span></div><span class="muted small">3 užduotys ir tavo kryptis</span></div></li>'+
+ '<li class="xlv'+(on?" open":"")+'"><span class="xlvn">2</span><div><div class="xlvh"><b>2. Išbandyk giliau</b>'+st+'</div><span class="muted small">Išplėstinės rekomendacijos, sunkesnės užduotys, palyginimas su „'+alt+'“</span>'+
+  (on?'<div class="xlvdemo"><b>Rekomendacija</b> '+DEMO+'<span class="small">'+(jobs.length?'Pažiūrėk profesijas: '+jobs.join(" ir ")+'. ':'')+'Tada atlik po užduotį iš „'+P.fn+'“ ir „'+alt+'“ ir palygink.</span></div>':'')+'</div></li>'+
+ '<li class="xlv'+(on?" open":"")+'"><span class="xlvn">3</span><div><div class="xlvh"><b>3. Ruoškis kitam žingsniui</b>'+st+'</div><span class="muted small">'+g[0]+' · kuriama</span>'+
+  (on?'<button class="btn ghost sm" type="button" data-act="xLevel3">Atidaryti (demonstracija)</button>':'')+'</div></li></ol>';};
+const _xAltsV16=xAlts;xAlts=function(d){return _xAltsV16(d).slice(0,2);};
+
+/* Profilis: tik tai, kas reikalinga */
+const _profV16b=VW.profile;VW.profile=()=>{let h=_profV16b();
+ h=h.replace(/<div class="card"><h3>Apie mane<\/h3>[\s\S]*?<\/div>(?=<div class="list">)/,"");
+ h=h.replace(/<p class="section-title">Ženkliukai \(mato karjeros specialistas\)<\/p><div class="card">[\s\S]*?<\/div>/,"");
+ ['data-go="goal"','data-act="tempoSheet"','data-act="toggleVac"','data-act="replayTour"'].forEach(a=>{h=h.replace(new RegExp('<button type="button" '+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+'[^>]*>[\\s\\S]*?</button>'),"");});
+ return h.replace("Patirties aplankas ir CV","Mano aplankas");};
+
+/* Studijos: 5 geriausiai tinkančios, kitos – paspaudus */
+const _studiesV16=VW.studies;VW.studies=()=>{let h=_studiesV16().replace(/<span class="tags">(?:<span class="tag[^"]*">[^<]*<\/span>)*<\/span>/g,"");
+ const parts=h.split('<button class="act st"');if(parts.length<=7||S.studAll)return h;
+ const last=parts[parts.length-1];const end=last.indexOf("</button>")+9;const tail=last.slice(end);
+ return parts.slice(0,6).join('<button class="act st"')+'<button class="btn ghost" type="button" data-act="studAll">Rodyti visas ('+(parts.length-1)+')</button>'+tail;};
+
 /* ---------- render & events ---------- */
 const TOUR=[[".hello","Labas! Aš Stepas. Čia visada rasi vieną sakinį – ką daryti toliau."],["#field-card","Tavo užduotis. Viena per kartą, apie 2 minutes."],[".tabbar","Kiti skyriai atsirakins palaipsniui. Iki pasimatymo!"]];
 function drawTour(){const st=TOUR[S.tour];const app=$("#app");const ar=app.getBoundingClientRect();
@@ -2934,6 +3043,55 @@ function jump15(id){
  return false;}
 window.__xPlan=()=>xPlan();
 
+/* ---------- v16 actions ---------- */
+const RM=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let _advT=null;
+/* lango „capture“ fazė veikia anksčiau už ankstesnius dokumento klausytojus */
+window.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button");if(!t||!t.closest(".phone"))return;const d=t.dataset;
+ const stop=()=>{e.stopImmediatePropagation();e.preventDefault();};
+ if(d.grade&&S.screen==="setup"){stop();S.grade=d.grade;S.gradeSet=true;S.role="student";render();clearTimeout(_advT);
+   _advT=setTimeout(()=>{if(S.screen==="setup")ACT.startGame();},RM()?250:750);return;}
+ if(d.g5&&S.screen==="game"){stop();S.gSel=+d.g5;render();clearTimeout(_advT);
+   _advT=setTimeout(()=>{if(S.screen==="game"&&S.gSel)ACT.g5next();},RM()?250:700);return;}
+ if(d.vote&&S.screen==="gameRes"&&+d.v===-1){stop();const id=d.vote;S.vote=S.vote||{};S.disliked=(S.disliked||[]).concat(id);delete S.vote[id];
+   const n=sugNext();S.sug=S.sug.map(x=>x===id?n:x).filter(Boolean);S.swap=n?{from:id,to:n}:null;
+   if(!n)toast("Daugiau sričių pasiūlyti negaliu – pažymėk 👍 artimiausią.");render();return;}
+ if(d.act==="g5back"||d.act==="g5next"){clearTimeout(_advT);}
+},true);
+function finishReg(){S.privacy=true;S.role="student";S.step=stepOfGrade(S.grade);S.startStep=S.step;S.sview=uniLocked()?"prof":"prog";S.mini={after:[],tried:[]};
+ S.portfolio=S.portfolio||[];S.goal=null;S.miniDone=false;S.firstFlow=false;S.started=true;S.tourDone=true;S.tour=null;S.plan="free";S.plusDemo=false;S.xMade=false;S.plusDecl=false;S.swap=null;renderPlanSwitch();go("home");}
+const _startLikedV16=ACT.startLiked;
+Object.assign(ACT,{
+ startLiked(){_startLikedV16.apply(this,arguments);if(S.screen==="intro"){S.introStep=0;S.tourDone=true;go(S.privacy?"home":"register");}},
+ swapUndo(){const sw=S.swap;if(!sw)return;S.sug=S.sug.map(x=>x===sw.to?sw.from:x);S.disliked=(S.disliked||[]).filter(x=>x!==sw.from);S.swap=null;render();},
+ regSave(){const n=$("#f-name").value.trim(),em=$("#f-email").value.trim(),pw=$("#f-pass").value;
+   if(!n){toast("Įrašyk vardą arba slapyvardį.");return;}
+   if(!/.+@.+\..+/.test(em)){toast("Įrašyk el. paštą.");return;}
+   if(pw.length<8){toast("Slaptažodis – bent 8 simboliai.");return;}
+   if(!$("#f-priv").checked){toast("Pažymėk sutikimą su privatumo politika.");return;}
+   S.name=n;S.email=em;finishReg();},
+ googleSave(){if(!$("#f-priv").checked){toast("Pirma pažymėk sutikimą su privatumo politika.");return;}
+   const n=$("#f-name").value.trim();S.name=n||S.name||"Ieva";S.email="ieva@gmail.com";finishReg();toast("Prototipe Google prisijungimas imituojamas.");},
+ plusToggle(){S.plusPick=S.plusPick==="month"?"year":"month";render();},
+ plusCardOff(){S.plusCardOff=true;render();},
+ askParents(){const P=S.xMade?xPlan():null;const pr=S.plusPick==="month"?"4,99 € per mėnesį (galima atšaukti bet kada)":"29 € už mokslo metus (vienas mokėjimas, nepratęsiamas)";
+   sheet('<h3 style="margin:0">Žinutė tėvams</h3><div class="card" style="font-size:.9rem">Labas! Naudoju Future Step – programėlę, kuri padeda išsirinkti kryptį. '+(P?'Atlikau 3 užduotis, ir planas siūlo patyrinėti „'+P.fn+'“. ':'')+'Plius kainuoja '+pr+' ir atrakintų gilesnius plano žingsnius bei pokalbius su studentais. Ar galėtum pažiūrėti?</div>'+
+   '<p class="muted small" style="margin:0">Tėvai matys tik šią žinutę ir nuorodą į Plius aprašymą. Tavo užduočių atsakymų jie nematys.</p>'+
+   '<button class="btn" type="button" data-act="askParentsSent">Siųsti nuorodą</button><p class="small" style="margin:0;text-align:center">'+DEMO+' Niekas neišsiunčiama.</p>');},
+ askParentsSent(){closeSheet();toast("Prototipe: nuoroda tėvams „išsiųsta“ (demonstracija).");}
+});
+const _timeSkipV16=ACT.timeSkip;ACT.timeSkip=function(){S.sess=(S.sess||1)+1;return _timeSkipV16.apply(this,arguments);};
+/* kiekvienas atidarymas – nauja sesija (Plius priminimas rodomas tik kitą kartą atėjus) */
+(function(){S.sess=(S.sess||0)+1;if(S.screen==="intro"||S.screen==="privacy")S.screen=S.privacy?"home":"welcome";})();
+function jump16(id){
+ if(id==="register"){jump13("gameRes");const s=S.sug[0];S.vote={};S.vote[s]=1;S.privacy=false;S.name="";ACT.startLiked();return true;}
+ if(id==="gameResSwap"){jump13("gameRes");const s=S.sug[1];S.vote={};
+   S.disliked=[s];const n=sugNext();S.sug=S.sug.map(x=>x===s?n:x);S.swap={from:s,to:n};render();return true;}
+ if(id==="xNextDay"){xSeed(XPROF.a);S.xMade=true;S.xSess=1;S.sess=2;go("home");return true;}
+ if(id==="plan"){xSeed(XPROF.a);S.fhist=S.fhist.slice(0,1);go("plan");return true;}
+ return false;}
+ACT.studAll=function(){S.studAll=true;render();};
+
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,a[data-act]");if(!t||!t.closest(".phone,#jump"))return;
  if(t.dataset.tour){const v=t.dataset.tour;if(v==="next"){S.tour++;render();}else{S.tour=null;S.tourDone=true;if(v==="end"){go(afterTour());}else render();}return;}
@@ -2961,19 +3119,15 @@ document.addEventListener("submit",e=>{
  if(e.target.id==="replyForm"){e.preventDefault();const v=$("#replyIn").value.trim();if(!v)return;const th=S.threads.find(x=>x.id===e.target.dataset.id);th.msgs.push({me:true,t:v,time:"Dabar"});if(th.id==="mine"&&S.myMsgs.length)S.myMsgs[0].reply=v;render();const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;return;}
  if(e.target.id!=="chatForm")return;e.preventDefault();const v=$("#chatIn").value;send(v);});
 
-const JUMPS=[["#","Pirmoji patirtis"],["welcome","1. Pasisveikinimas"],["register","2. Registracija"],["setup","3. Klasė"],["setupPicked","3. Klasė: Stepo reakcija"],["privacy","4. Privatumas"],["game","5. Pažintis – 5 klausimai"],["gamePicked","5. Pasirinktas atsakymas"],["gameRes","6. Rezultatas"],["intro","7. Trumpas turas"],["home1","8. Pirminis pradžios ekranas"],
- ["#","Pradžia (1-a diena)"],["home","Pradžia"],["g10_ftask_sit","Užduotis"],["g10_ftask_check","Ar dar patinka?"],["timeSkip","Prasukti laiką (+1 diena)"],["cards","Profesijų kortelės"],["cardsRes","Kortelių rezultatas"],["voices","Žmonių balsai (60 s)"],["chat","Stepas"],["chatAI","Stepas su tikru DI"],["profile","Profilis"],["parents","Tėvams"],
- ["#","Po 3 užduočių: planas ir Plius"],["x3task","3-ia užduotis (2 jau atliktos)"],["xOffer","Stepas siūlo sudaryti planą"],["xBuild","Plano sudarymas"],["xPlan","Plano santrauka ir lygiai"],["xPlanB","Kitas mokinys: kitoks planas"],["xPlanC","Niekas nepatiko: nauja kryptis"],["xPlus","Plius pasiūlymas"],["xPlusOk","Plius įjungtas (demonstracija)"],["xPlanPlus","Lygiai atrakinti (demonstracija)"],["xFree","Tęsti nemokamai: pradžia"],
- ["#","Atsirakina po 3 užduočių"],["g10_mini","Mini testas"],["g10_goal","Didysis tikslas"],["g10_goalClar","Stepas tikslina tikslą"],["plan","Mano kelias"],["g10_about","Apie mane (4 stulpeliai)"],["g10_results","Ką supratau"],["g10_field","Mano sritis"],["g11_acts","Veiklos gyvai"],
- ["#","Atsirakina po realaus iššūkio"],["g10_ftask_chal","Realus iššūkis"],["folio","Aplankas"],["progress","Ženkliukai"],
- ["#","🌱 10 klasė"],["g10_subjects","Dalykai (A ar B)"],["g10_studies","Profesinės mokyklos"],["g10_pinst","Profesinė mokykla"],
- ["#","🌿 11 klasė"],["g11_mini","Mini testas"],["g11_start","Nuo kur pradėti"],["g11_fpick","Sritys pagal dalykus"],["g11_act","Veiklos aprašas"],["g11_reflect","Apmąstymas po veiklos"],["g11_specs","Specialistai"],["g11_ftask_adv","Sunkesnė užduotis"],["g11_ftask_lang","Profesijos kalba"],["g11_ftask_proj","Mini projektas"],["g11_exams","Brandos egzaminai"],
- ["#","🌳 12 klasė"],["g12_fast","Greitasis režimas"],["g12_studies","Studijos"],["g12_study","Programa"],["g12_inst","Universitetas"],["g12_abroad","Užsienis"],["g12_calendar","Datos"],["g12_admplan","Stojimo planas"],["g12_cv","CV ir motyvacinis"],["g12_step4","Po stojimų: Įsikurk"],["g12_housing","Būstas"],["g12_mates","Kursiokai"],
- ["#","Kita"],["week","Savaitės santrauka"],["goalDone","Tikslas pasiektas"],["vacMode","Atostogos"],["crisis","Pagalba krizėje"],["langEN","Kalba: EN / LT"],
+const JUMPS=[["#","Pirmoji patirtis"],["welcome","1. Pasisveikinimas"],["setup","2. Klasė"],["setupPicked","2. Klasė: Stepo reakcija"],["game","3. 5 klausimai"],["gamePicked","3. Pasirinktas atsakymas"],["gameRes","4. Rezultatas"],["gameResSwap","4. Rezultatas: 👎 pakeitė sritį"],["register","5. Išsaugok rezultatą (paskyra)"],["home1","6. Pradžios ekranas"],
+ ["#","Pradžia"],["home","Pradžia"],["g10_ftask_sit","Užduotis"],["g10_ftask_check","Ar dar patinka?"],["cards","Profesijų kortelės"],["cardsRes","Kortelių rezultatas"],["voices","Žmonių balsai"],["chat","Stepas"],["chatAI","Stepas su tikru DI"],["plan","Mano planas (iki 3 užduočių)"],["profile","Profilis"],["parents","Tėvams"],
+ ["#","Po 3 užduočių: planas ir Plius"],["x3task","3-ia užduotis"],["xOffer","Stepas siūlo planą"],["xBuild","Plano sudarymas"],["xPlan","Plano santrauka ir lygiai"],["xPlanB","Kitas mokinys: kitoks planas"],["xPlanC","Niekas nepatiko: nauja kryptis"],["xPlus","Plius pasiūlymas"],["xPlusOk","Plius įjungtas (demonstracija)"],["xPlanPlus","Lygiai atrakinti (demonstracija)"],["xFree","Tęsti nemokamai"],["xNextDay","Kitą kartą: Plius priminimas"],
+ ["#","Gilesnės dalys"],["folio","Aplankas"],["progress","Ženkliukai"],["g10_subjects","10 kl.: dalykai"],["g10_studies","Profesinės mokyklos"],["g11_exams","11 kl.: brandos egzaminai"],["g11_specs","Specialistai"],["g11_acts","Veiklos"],["g12_studies","12 kl.: studijos"],["g12_study","Programa"],["g12_inst","Universitetas"],["g12_calendar","Datos"],["g12_cv","CV ir motyvacinis"],
+ ["#","Kita"],["week","Savaitės santrauka"],["crisis","Pagalba krizėje"],["langEN","Kalba: EN / LT"],
  ["#","Karjeros specialistas"],["sLogin","Prisijungimas"],["sHome","Apžvalga"],["sLesson","Paruošta pamoka"],["sPupils","Mokiniai"],["sPupil","Mokinio profilis"]];
 $("#jump").innerHTML=JUMPS.map(j=>j[0]==="#"?'<p class="label" style="margin:10px 0 2px 10px">'+j[1]+'</p>':'<button type="button" data-j="'+j[0]+'">'+j[1]+'</button>').join("");
 function jump(id){
- closeSheet();S.tour=null;if(jump15(id))return;if(jump13(id))return;if(jump12(id))return;if(jump11(id))return;if(jump10(id))return;if(jump7(id))return;
+ closeSheet();S.tour=null;if(jump16(id))return;if(jump15(id))return;if(jump13(id))return;if(jump12(id))return;if(jump11(id))return;if(jump10(id))return;if(jump7(id))return;
  const specScreens=["sLogin","sHome","sCons","sMsgs","sPupils","sPupil","sCal"];
  if(specScreens.includes(id)){ if(id==="sLogin"){S.role="student";go("sLogin");return;} S.role="spec";
    if(id==="sCal"){S.efilter="Visi";go("calendar");return;} if(id==="sPupil"){go("sPupil",{id:0});return;} go(id);return;}
