@@ -472,31 +472,6 @@ button.card{font:inherit;color:inherit;width:100%}
 .introIll.k-me{background:var(--me-soft)}.introIll.k-ac{background:var(--act-soft)}.introIll.k-st{background:var(--stu-soft)}
 .demo{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#8A5A00;background:#FFF3D6;border:1px solid #F2D58C;border-radius:6px;padding:1px 6px;vertical-align:middle}
 @media (prefers-reduced-motion: reduce){.ob .content,.st,.react,.introIll{animation:none!important}}
-/* v14 – tikslo klausimai ir pradinis planas */
-.gqgrid{display:flex;flex-wrap:wrap;gap:8px}
-.gqgrid.col{flex-direction:column}
-.gqo{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 14px;font:inherit;font-size:.95rem;font-weight:500;color:inherit;cursor:pointer;min-height:46px;text-align:left;transition:border-color .15s,background .15s}
-.gqo.on,.gqo.up{border-color:var(--actc);background:var(--act-soft);box-shadow:0 0 0 1px var(--actc) inset}
-.gqo.down{border-color:#C9A3A3;background:#FBEFEF;color:#7A3B3B}
-.gqo.dl{width:100%;font-size:.88rem}
-.gqo:focus-visible{outline:3px solid var(--actc);outline-offset:2px}
-.gqsum{text-align:center;color:var(--muted);font-size:.9rem;padding:6px 0}
-.asl{display:grid;gap:0;padding:6px 14px}
-.asr{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
-.asr:last-child{border-bottom:0}
-.ase{font-size:1.05rem}
-.ast{display:grid;gap:1px;min-width:0}.ast b{font-weight:600;font-size:.92rem;word-break:break-word}
-.asfix{border:0;background:none;color:var(--actc);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:6px 4px}
-.gpc{display:grid;gap:4px}
-.gps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.gpi{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;animation:obIn .3s ease both}
-.gpchk{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;background:var(--surface);font-weight:700;color:#fff;padding:0;font-size:.85rem}
-button.gpchk{cursor:pointer}
-.gpi.ok .gpchk{background:var(--actc);border-color:var(--actc)}
-.gpi.ok b{text-decoration:line-through;opacity:.7}
-.gpt{display:grid;gap:2px;min-width:0}.gpt b{font-weight:600;font-size:.93rem}
-.gpw{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
-@media (prefers-reduced-motion: reduce){.gpi,.gqo{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2269,159 +2244,6 @@ const _chatV13=VW.chat;VW.chat=()=>{const h=_chatV13();return AI?h:h.replace('Ta
 
 Object.assign(EN,{"Labas! Aš – Stepas. Kartu išsiaiškinsime, kas tau įdomu.":"Hi! I'm Stepas. Together we'll find out what interests you.","Nereikia jau dabar žinoti, kuo nori būti.":"You don't need to know yet what you want to be.","Pradėti":"Start","Susikurk savo erdvę":"Create your space","Vardas":"Name","Sukurti paskyrą":"Create account","Privatumo informacija":"Privacy information","Demonstracija":"Demo","Paskyra nekuriama, duomenys niekur nesiunčiami.":"No account is created, nothing is sent anywhere.","Kurioje klasėje mokaisi?":"Which grade are you in?","Tęsti":"Continue","Tavo duomenys – tavo":"Your data is yours","Tu sprendi, kuo dalintis.":"You decide what to share.","Sutinku ir tęsiu":"I agree and continue","Nežinau":"I don't know","Galimos sritys: pažymėk 👍 arba 👎":"Possible fields: tap 👍 or 👎","Pradėti nuo pasirinktos srities":"Start with the chosen field","Tai tik pradinis pastebėjimas – galėsi jį pakeisti, kai sužinosi daugiau.":"It's just a first observation – you can change it as you learn more.","Užduotys":"Tasks","Profesijų kortelės":"Career cards","Toliau":"Next","Viskas, pradėkim!":"All set, let's go!","Pradėti užduotį":"Start task"});
 
-/* ===================== v14: Stepo klausimai apie tikslą prieš registraciją + pradinis planas ===================== */
-const GQS=[
- {k:"goal",q:"Kokį tikslą norėtum pasiekti?",h:"Pavyzdžiui, išsirinkti dalykus kitiems metams arba išsiaiškinti, ar domina dizainas.",o:["📚 Išsirinkti dalykus kitiems metams","🎨 Išsiaiškinti, ar mane domina dizainas","🎓 Nuspręsti, kur stoti","🧭 Suprasti, kas mane domina"],txt:"Arba parašyk savo tikslą",req:1,r:"Geras tikslas – nuo jo ir pradėsim."},
- {k:"why",q:"Kodėl šis tikslas tau svarbus dabar?",h:"Kokį pasirinkimą ar sprendimą jis padėtų priimti?",o:["Reikia rinktis dalykus","Artėja stojimai","Nenoriu rinktis atsitiktinai","Tiesiog smalsu"],txt:"Arba parašyk savais žodžiais",req:1,r:"Supratau, kodėl tai svarbu."},
- {k:"done",q:"Ką norėtum žinoti ar būti nuveikęs, kai tikslą pasieksi?",h:"Taip suprasime, kaip atrodo pasiektas tikslas.",o:["Žinosiu 2–3 man tinkamas sritis","Būsiu išbandęs bent vieną veiklą","Turėsiu pasirinktus dalykus","Žinosiu, kur noriu stoti"],txt:"Arba parašyk savo",req:1,r:"Puiku – taip žinosim, kada tikslas pasiektas."},
- {k:"when",q:"Iki kada norėtum tai pasiekti?",h:"Ar ši data susijusi su pasirinkimo ar paraiškos terminu?",o:["Per 2 savaites","Per mėnesį","Iki pusmečio pabaigos","Iki vasaros"],dl:1,req:1,r:"Užsirašiau datą."},
- {k:"time",q:"Kiek laiko galėtum skirti šiam planui?",h:"Kaip dažnai ir kiek minučių vienu kartu būtų patogu?",o:["1× per savaitę","2–3× per savaitę","Beveik kasdien"],o2:["10 min.","20 min.","45 min."],req:1,r:"Pritaikysiu žingsnius prie tavo laiko."},
- {k:"tried",q:"Ką jau esi bandęs ar ištyrinėjęs šia tema?",h:"Veiklos, būreliai, projektai ar pokalbiai su žmonėmis.",o:["Būrelis","Projektas","Pokalbis su žmogumi","Savanorystė ar darbas","Ieškojau internete","Dar nieko"],multi:1,ex:["Dar nieko"],txt:"Kas dar? (nebūtina)",r:"Tai, ką jau bandei, nekartosim."},
- {k:"likes",q:"Kas iš ankstesnės patirties patiko, o kas ne?",h:"Spausk kartą – 👍, dar kartą – 👎.",o:["Dirbti su žmonėmis","Kurti","Spręsti užduotis","Dirbti rankomis","Kalbėti prieš kitus","Dirbti vienam"],tri:1,r:"Nesiūlysiu to, kas nepatiko."},
- {k:"how",q:"Kaip labiausiai norėtum tyrinėti šią temą?",h:"Gali pasirinkti kelis.",o:["🛠️ Atlikdamas praktinę veiklą","🗣️ Kalbėdamasis su žmogumi","🔎 Savarankiškai ieškodamas informacijos","🎥 Žiūrėdamas trumpus įrašus"],multi:1,req:1,r:"Pirmiausia siūlysiu taip, kaip tau patinka."},
- {k:"hard",q:"Ar yra kas nors, kas gali apsunkinti planą?",h:"Gali ir neatsakyti.",o:["⏳ Mažai laiko","🚌 Negaliu nuvykti į veiklas","🤔 Nežinau, nuo ko pradėti","Nieko ypatingo","🙊 Nenoriu sakyti"],multi:1,ex:["Nieko ypatingo","🙊 Nenoriu sakyti"],r:"Ačiū, atsižvelgsiu."},
- {k:"make",q:"Ar nori, kad sudaryčiau pirmąjį plano variantą pagal tavo atsakymus?",h:"Pirma parodysiu, kuo remiuosi – galėsi pataisyti."}
-];
-const MON_G=["sausio","vasario","kovo","balandžio","gegužės","birželio","liepos","rugpjūčio","rugsėjo","spalio","lapkričio","gruodžio"];
-function gqGet(k){if(!S.gq)S.gq={};const a=S.gq[k]||(S.gq[k]={});a.c=a.c||[];a.t=a.t||"";a.l=a.l||[];a.d=a.d||[];return a;}
-function gqCur(){return GQS[Math.min(S.gi||0,GQS.length-1)];}
-const gqClean=s=>String(s).replace(/^[\p{Extended_Pictographic}️‍\s]+/u,"");
-function gqHas(Q){const a=gqGet(Q.k);return !!(a.c.length||a.t.trim()||a.l.length||a.d.length||a.c2);}
-function gqOk(Q){const a=gqGet(Q.k);if(Q.k==="time")return !!(a.c.length&&a.c2);return !!(a.c.length||a.t.trim());}
-function gqVal(k){const a=gqGet(k);return a.t.trim()||a.c.map(gqClean).join(", ");}
-const lcFirst=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
-const GQ_FIELD=[[/dizain|kūryb|men[oa]s|piešt|grafik/i,"diz"],[/medic|gydytoj|slaug|odontolog/i,"med"],[/psich/i,"psi"],[/program|kompiuter|\bit\b|žaidim/i,"it"],[/inžin|mechan|statyb|robot/i,"inz"],[/versl|finans|ekonom|vadyb|marketing/i,"vers"],[/teis|advokat|teisėj/i,"teis"],[/biolog|gamt|chem|ekolog|gyvūn/i,"bio"]];
-function gqField(){const g=gqVal("goal");const m=GQ_FIELD.find(x=>x[0].test(g));return m?m[1]:null;}
-function gqDeadline(){const w=gqGet("when").c[0]||"Per mėnesį";const now=new Date();let d=new Date(now);const y=now.getFullYear(),m=now.getMonth();
- if(w==="Per 2 savaites")d.setDate(d.getDate()+14);
- else if(w==="Per mėnesį")d.setMonth(m+1);
- else if(w==="Iki pusmečio pabaigos")d=(m>=8)?new Date(y+1,0,31):(m===0?new Date(y,0,31):new Date(y,5,20));
- else d=new Date(m>=5?y+1:y,5,1);
- const weeks=Math.max(2,Math.round((d-now)/6048e5));return {d,w,weeks,label:"iki "+MON_G[d.getMonth()]+" "+d.getDate()+" d."};}
-function gpTime(){const a=gqGet("time");const f=a.c[0]||"2–3× per savaitę";const m=parseInt(a.c2)||20;const per={"1× per savaitę":1,"2–3× per savaitę":2.5,"Beveik kasdien":5}[f]||2;
- const wk=Math.round(per*m/5)*5;return {m,f,label:f+" po "+m+" min. (≈"+(wk>=60?(Math.round(wk/6)/10).toString().replace(".",",")+" val.":wk+" min.")+" per savaitę)"};}
-
-/* plano žingsniai pagal paprastas taisykles: 1 etapas – iki 4 savaičių */
-function gpHorizon(){const dd=gqDeadline();return {weeks:Math.min(dd.weeks,4),staged:dd.weeks>5,total:dd.weeks};}
-function gpSteps(){const how=gqGet("how").c.map(gqClean);const hard=gqGet("hard").c;const lk=gqGet("likes");const tried=gqGet("tried").c;
- const g=gqVal("goal").toLowerCase();const fid=gqField()||S.field;const fn=fid&&FB(fid)?FB(fid).name:"";const tm=gpTime();const hz=gpHorizon();
- const noTravel=hard.some(x=>/nuvykti/.test(x)),noStart=hard.some(x=>/pradėti/.test(x)),little=hard.some(x=>/Mažai laiko/.test(x));
- const noTalk=lk.d.includes("Kalbėti prieš kitus")||lk.d.includes("Dirbti su žmonėmis");
- const P={
-  practice:{e:"📝",t:"Atlik 2 užduotis – kaip atrodo darbas"+(fn?" („"+fn+"“)":""),m:5,why:"mėgsti praktiką",auto:()=>doneFieldTasks()>=2},
-  self:{e:"🃏",t:"Peržiūrėk 10 profesijų kortelių ir pažymėk 👍 / 👎",m:10,why:"mėgsti ieškoti pats",auto:()=>Object.keys(jobVotes()).length>=10},
-  video:{e:"▶️",t:"Pažiūrėk 2 studentų ir specialistų įrašus",m:5,why:"mėgsti trumpus įrašus"},
-  talk:noTalk?{e:"✉️",t:"Parašyk vieną klausimą studentui ar specialistui",m:10,why:"raštu, nes kalbėti nepatiko"}:{e:"🗣️",t:"Užsirašyk į 10 min. pokalbį su studentu",m:15,why:"mėgsti kalbėtis"},
-  live:noTravel?{e:"💻",t:"Išbandyk veiklą nuotoliu: seminarą ar projektą namie",m:45,why:"sakei, kad sunku nuvykti"}:{e:"🛠️",t:"Išbandyk vieną veiklą gyvai: būrelį ar atvirų durų dieną",m:60,why:"mėgsti praktiką"},
-  chat:{e:"💬",t:"Užduok Stepui 3 klausimus apie "+(fn?"„"+fn+"“":"tau įdomią sritį"),m:10,why:"greitas būdas sužinoti daugiau"},
-  reflect:{e:"✍️",t:"Užsirašyk 3 dalykus, kurie patiko, ir 1, kuris ne",m:10,why:"taip matysi, kas tau tinka"}
- };
- let order=[];how.forEach(h=>{if(/praktin/.test(h))order.push("practice","live");else if(/Kalbėdamasis/.test(h))order.push("talk");else if(/Savarankiškai/.test(h))order.push("self","chat");else if(/įrašus/.test(h))order.push("video");});
- if(lk.l.includes("Dirbti su žmonėmis")&&!order.includes("talk"))order.push("talk");
- const late=[];if(tried.includes("Būrelis")||tried.includes("Projektas"))late.push("live");if(tried.includes("Pokalbis su žmogumi"))late.push("talk");if(tried.includes("Ieškojau internete"))late.push("self");if(lk.d.includes("Dirbti vienam"))late.push("self");
- ["practice","self","video","talk","reflect","chat","live"].forEach(k=>{if(!order.includes(k)&&!late.includes(k))order.push(k);});late.forEach(k=>{if(!order.includes(k))order.push(k);});
- late.forEach(k=>{if(order.indexOf(k)>1)P[k]=Object.assign({},P[k],{why:"kažkas naujo – panašų jau bandei"});});
- const per={"1× per savaitę":1,"2–3× per savaitę":2.5,"Beveik kasdien":5}[tm.f]||2;
- const n=Math.max(3,Math.min(7,Math.round(hz.weeks*per*.6)+2)-(little?1:0));
- const first={e:"🧩",t:"Trumpa pažintis su Stepu – 5 klausimai",m:3,why:noStart?"pradedam nuo lengviausio":"kad pasiūlyčiau sritis",auto:()=>!!S.gameDone};
- const spec=[];if(/dalyk/.test(g))spec.push({e:"📚",t:"Palygink du dalykų rinkinius: A ar B",m:20,why:"tavo tikslas – dalykai"});
- else if(/stoti|stoj|studij/.test(g))spec.push({e:"🎓",t:"Palygink 2 studijų programas",m:20,why:"tavo tikslas – stojimas"});
- if(gqGet("when").dl)spec.push({e:"📅",t:"Pasižymėk terminą – paskutinę savaitę palik atsargai",m:5,why:"yra terminas"});
- const last=hz.staged?{e:"🔁",t:"Aptark pirmą etapą su Stepu ir sudarykite kitą",m:10,why:"iki tikslo dar "+hz.total+" sav., todėl planuojam etapais"}
-  :{e:"🏁",t:"Pasitikrink: „"+(gqVal("done")||"Tikslas pasiektas")+"“",m:10,why:"taip žinosi, kad tikslas pasiektas"};
- if(little)order=order.filter(k=>P[k].m<=15).concat(order.filter(k=>P[k].m>15));
- const mid=order.slice(0,Math.max(0,n-2-spec.length)).map(k=>P[k]);
- const list=[first].concat(mid.slice(0,1),spec,mid.slice(1),[last]).map(x=>Object.assign({},x));
- list.forEach((x,j)=>{x.w=1+Math.floor(j*hz.weeks/list.length);});
- return list;}
-function gpLoad(st){const hz=gpHorizon();const tm=gpTime();const per={"1× per savaitę":1,"2–3× per savaitę":2.5,"Beveik kasdien":5}[tm.f]||2;const have=per*tm.m;const need=Math.round(st.reduce((a,x)=>a+x.m,0)/hz.weeks/5)*5;
- return '<span class="muted small">📆 '+(hz.staged?'1 etapas – pirmos '+hz.weeks+' sav. ':'')+'Plane ~'+Math.max(5,need)+' min. per savaitę'+(need>have*1.1?' – šiek tiek daugiau nei planavai':'')+'</span>';}
-function gpOk(st){const d=S.gpDone||{};return st.map((x,j)=>x.auto?x.auto():!!d[j]);}
-
-/* bendri elementai */
-const OB_N2=8;
-function obTopAbs(n,back){const b=back?(back[0]==="@"?'data-act="'+back.slice(1)+'"':'data-go="'+back+'"'):"";
- return '<header class="top ob-top">'+(back?'<button class="back" type="button" '+b+' aria-label="Atgal">'+ICON.back+'</button>':'<span style="width:36px"></span>')+
- '<div class="obbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+OB_N2+'" aria-valuenow="'+n+'"><div style="width:'+(n/OB_N2*100)+'%"></div></div><span class="obn">'+n+' iš '+OB_N2+'</span></header>';}
-obTop=function(n,back){return obTopAbs(n+2,back);};
-function sayStepas(t,anim,sz){sz=sz||52;return '<div class="hello react" style="grid-template-columns:'+sz+'px 1fr"><span>'+stepas(sz,anim||"")+'</span><div class="bubble"><p style="margin:0">'+t+'</p></div></div>';}
-
-/* 2. Stepo klausimai */
-VW.gq=()=>{const i=Math.min(S.gi||0,GQS.length-1);const Q=GQS[i];const a=gqGet(Q.k);const app=!!S.gpFrom;const re=S.gqR===i;
- const top=app?header("Mano planas","x").replace('data-go="x"','data-act="gqBack"'):obTopAbs(1,"@gqBack");
- let rx=Q.r;if(Q.k==="hard"&&a.c.some(x=>/Nenoriu/.test(x)))rx="Gerai, tai visiškai normalu.";if(Q.k==="tried"&&a.c.includes("Dar nieko"))rx="Nieko tokio – pradėsim nuo lengvų žingsnių.";
- const bub='<div class="hello" style="grid-template-columns:56px 1fr"><span>'+stepas(56,re?"st-joy":(i===0&&!app?"st-wave":""))+'</span><div class="bubble"><p style="margin:0;font-weight:600">'+Q.q+'</p><p class="small'+(re?" react":" muted")+'" style="margin:4px 0 0">'+(re?rx:Q.h)+'</p></div></div>';
- let body="";
- if(Q.k==="make"){body='<div class="gqsum">'+GQS.slice(0,-1).filter(gqHas).length+' iš 9 atsakymų – pakanka pradžiai.</div><button class="btn" type="button" data-act="gqMake">Taip, sudaryk planą</button><button class="btn ghost" type="button" data-act="gqSkip">Ne dabar</button>';}
- else{const col=!Q.multi&&!Q.tri&&!Q.o2;
-  if(Q.o2)body+='<p class="label" style="margin:0">Kaip dažnai?</p>';
-  body+='<div class="gqgrid'+(col?" col":"")+'" role="group">'+Q.o.map((o,k)=>{const on=Q.tri?(a.l.includes(o)?"up":a.d.includes(o)?"down":""):(a.c.includes(o)?"on":"");
-   return '<button type="button" class="gqo '+on+'" data-gq="'+k+'" aria-pressed="'+(!!on)+'">'+(on==="up"?"👍 ":on==="down"?"👎 ":"")+o+'</button>';}).join("")+'</div>';
-  if(Q.o2)body+='<p class="label" style="margin:0">Kiek minučių vienu kartu?</p><div class="gqgrid" role="group">'+Q.o2.map((o,k)=>'<button type="button" class="gqo '+(a.c2===o?"on":"")+'" data-gq2="'+k+'" aria-pressed="'+(a.c2===o)+'">'+o+'</button>').join("")+'</div>';
-  if(Q.dl)body+='<button type="button" class="gqo dl '+(a.dl?"on":"")+'" data-gqdl="1" aria-pressed="'+!!a.dl+'">'+(a.dl?"✓ ":"")+'📅 Susiję su pasirinkimo ar paraiškos terminu</button>';
-  if(Q.txt)body+='<label class="field" for="gq-t"><span class="muted small">'+Q.txt+'</span><input id="gq-t" maxlength="120" value="'+esc(a.t)+'" autocomplete="off"></label>';
-  const empty=!Q.req&&!gqHas(Q);
-  body+='<button class="btn" id="gq-next" type="button" data-act="gqNext"'+(Q.req&&!gqOk(Q)?" disabled":"")+'>'+(S.gret?"Išsaugoti":empty?"Praleisti":"Tęsti")+'</button>';}
- return '<div class="ob">'+top+'<div class="content">'+
- '<p class="label" style="margin:0;text-align:center">Klausimas '+(i+1)+' iš '+GQS.length+'</p><div class="qdots">'+GQS.map((x,k)=>'<i class="'+(k<i?"done":k===i?"on":"")+'"></i>').join("")+'</div>'+
- bub+body+(i===0&&!app?'<p class="muted small" style="margin:0;text-align:center">Atsakymai lieka tavo naršyklėje.</p>':'')+'</div></div>';};
-
-/* 3a. Prielaidos */
-function gpAssume(){const a=k=>gqGet(k);const tr=a("tried"),lk=a("likes"),hd=a("hard");const dd=gqDeadline();const f=gqField();const R=[];
- R.push(["🎯","Tikslas",gqVal("goal")||"–",0]);
- R.push(["💡","Svarbu, nes",gqVal("why")||"–",1]);
- R.push(["🏁","Pasieksi, kai",gqVal("done")||"–",2]);
- R.push(["📅","Terminas",dd.label+(a("when").dl?" · susiję su terminu":""),3]);
- R.push(["⏱️","Laikas",gpTime().label,4]);
- R.push(["🧩","Jau bandei",tr.c.length||tr.t?(tr.c.map(gqClean).concat(tr.t?[tr.t]:[]).join(", ")+(tr.c.includes("Dar nieko")?" – pradėsim nuo lengvų žingsnių":" – to nekartosiu")):"Nepasakei – tai gerai",5]);
- R.push(["👍","Patiko / nepatiko",(lk.l.length?"Patiko: "+lk.l.join(", ").toLowerCase():"")+(lk.l.length&&lk.d.length?" · ":"")+(lk.d.length?"Nesiūlysiu: "+lk.d.join(", ").toLowerCase():"")||"Nepasakei – tai gerai",6]);
- R.push(["🔎","Tyrinėsi",a("how").c.map(gqClean).map(lcFirst).join(", ")||"–",7]);
- R.push(["⚠️","Atsižvelgsiu",hd.c.some(x=>/Nenoriu/.test(x))?"Nenorėjai sakyti – gerai":hd.c.length?hd.c.map(gqClean).join(", "):"Nieko ypatingo",8]);
- if(f)R.push(["🧭","Spėju, kad sritis",FB(f).name+" (iš tavo tikslo)",0]);
- return R;}
-VW.gassume=()=>{const app=!!S.gpFrom;
- return (app?header("Kuo remiuosi","myplan"):'<div class="ob">'+obTopAbs(2,"@gaBack"))+'<div class="content">'+
- sayStepas("Štai kuo remsiuosi. Jei kas netikslu – pataisyk.","st-nod")+
- '<div class="card asl">'+gpAssume().map(x=>'<div class="asr"><span class="ase">'+x[0]+'</span><span class="ast"><span class="muted small">'+x[1]+'</span><b>'+esc(x[2])+'</b></span><button type="button" class="asfix" data-gfix="'+x[3]+'">Pataisyti</button></div>').join("")+'</div>'+
- '<button class="btn" type="button" data-act="gpMake">'+(S.gpMade?"Atnaujinti planą":"Viskas teisinga – sudaryk planą")+'</button></div>'+(app?tabbar():'</div>');};
-
-/* 3b. Pradinis planas */
-function gpBody(app){const st=gpSteps();const ok=gpOk(st);
- return '<div class="card gpc"><p class="kicker">Tikslas · '+gqDeadline().label+'</p><p style="margin:0;font-weight:600;font-size:1.05rem">'+esc(gqVal("goal"))+'</p>'+
- '<span class="muted small">🏁 Pasieksi, kai: '+esc(lcFirst(gqVal("done")))+'</span><span class="muted small">⏱️ Tavo laikas: '+gpTime().label+'</span>'+gpLoad(st)+'</div>'+
- '<ol class="gps">'+st.map((x,j)=>'<li class="gpi'+(ok[j]?" ok":"")+'" style="animation-delay:'+(j*70)+'ms">'+
-  (app&&!x.auto?'<button type="button" class="gpchk" data-gstep="'+j+'" aria-pressed="'+ok[j]+'" aria-label="Pažymėti atliktą">'+(ok[j]?"✓":"")+'</button>':'<span class="gpchk" aria-hidden="true">'+(ok[j]?"✓":"")+'</span>')+
-  '<span class="gpt"><span class="gpw">'+x.w+' sav. · ~'+x.m+' min.</span><b>'+x.e+' '+esc(x.t)+'</b><span class="muted small">Kodėl: '+x.why+'</span></span></li>').join("")+'</ol>';}
-VW.gplan=()=>'<div class="ob">'+obTopAbs(2,"@gpBack")+'<div class="content">'+
- sayStepas("Štai tavo pradinis planas. Jį visada galėsi keisti.","st-joy")+gpBody(false)+
- '<button class="btn" type="button" data-act="gpSave">Išsaugoti planą</button>'+
- '<button class="btn ghost" type="button" data-go="gassume">Pataisyti prielaidas</button>'+
- '<p class="small" style="margin:0;text-align:center">'+DEMO+' Planą sudarė paprastos taisyklės pagal tavo atsakymus, ne DI.</p></div></div>';
-VW.myplan=()=>{S.gpFrom=null;
- if(!S.gpMade)return header("Mano planas","home")+'<div class="content">'+sayStepas("Dar neturi plano. Atsakyk į kelis klausimus – sudarysiu pirmą variantą.")+'<button class="btn" type="button" data-act="gpStartApp">Sudaryti planą</button></div>'+tabbar();
- const st=gpSteps();const k=gpOk(st).filter(Boolean).length;
- return header("Mano planas","home")+'<div class="content">'+
- '<div class="row" style="justify-content:space-between;align-items:baseline"><b style="flex:none">'+k+' iš '+st.length+' žingsnių</b><span class="muted small" style="flex:none">'+gqDeadline().label+'</span></div><div class="pbar"><div style="width:'+Math.round(k/st.length*100)+'%"></div></div>'+
- gpBody(true)+'<button class="btn ghost" type="button" data-act="gpEdit">Pakeisti atsakymus</button>'+
- '<p class="small" style="margin:0;text-align:center">'+DEMO+' Planą sudarė paprastos taisyklės, ne DI.</p></div>'+tabbar();};
-function gpCard(){if(!S.gpMade)return '<button class="card gpc" type="button" data-act="gpStartApp" style="text-align:left;cursor:pointer"><p class="kicker">Mano planas</p><b>Sudaryk pradinį planą su Stepu</b><span class="muted small">10 trumpų klausimų · ~2 min.</span></button>';
- const st=gpSteps();const ok=gpOk(st);const nx=st.find((x,j)=>!ok[j]);const k=ok.filter(Boolean).length;
- return '<button class="card gpc" type="button" data-go="myplan" style="text-align:left;cursor:pointer"><p class="kicker">Mano planas · '+gqDeadline().label+'</p><b>'+esc(gqVal("goal"))+'</b><span class="muted small">'+(nx?"Kitas žingsnis: "+nx.e+" "+esc(nx.t):"Visi žingsniai atlikti! 🎉")+'</span><div class="pbar"><div style="width:'+Math.round(k/st.length*100)+'%"></div></div></button>';}
-
-/* esamų ekranų pakeitimai */
-const _welcomeV14=VW.welcome;VW.welcome=()=>_welcomeV14().replace('data-go="register">Pradėti','data-act="gqStart">Pradėti');
-const _registerV14=VW.register;VW.register=()=>_registerV14().replace('data-go="welcome"','data-go="'+(S.gpMade?"gplan":"gq")+'"')
- .replace('<h2 class="obh">Susikurk savo erdvę</h2>','<h2 class="obh">Susikurk savo erdvę</h2><p class="muted" style="margin:0">'+(S.gpMade?"Planas paruoštas – susikurk erdvę, kad jis neprapultų.":"Atsakymus išsaugosiu, o planą galėsi sudaryti vėliau.")+'</p>');
-const _homeV14=VW.home;VW.home=()=>_homeV14().replace('<div class="hubs">',gpCard()+'<div class="hubs">');
-const _initSugV14=initSug;initSug=function(){const was=!(S.sug&&S.sug.length);_initSugV14();const f=gqField();
- if(was&&f&&S.sug&&!S.sug.includes(f)&&FB(f)){S.sug[S.sug.length-1]=f;S.sugGoal=f;}else if(was)S.sugGoal=null;};
-const _gameResV14=VW.gameRes;VW.gameRes=()=>{const h=_gameResV14();return S.sugGoal&&S.sug.includes(S.sugGoal)?h.replace('<p class="label" style="margin:0">Galimos sritys','<p class="small" style="margin:0">🧭 Įtraukiau ir „'+FB(S.sugGoal).name+'“ – minėjai tai savo tiksle.</p><p class="label" style="margin:0">Galimos sritys'):h;};
-const _goalV14=VW.goal;VW.goal=()=>{const h=_goalV14();return S.gpMade&&gqVal("goal")?h.replace('<div class="content">','<div class="content"><button class="card gpc" type="button" data-act="useGqGoal" style="text-align:left;cursor:pointer"><p class="kicker">Iš tavo pradinio plano</p><b>'+esc(gqVal("goal"))+'</b><span class="muted small">Naudoti šį tikslą</span></button>'):h;};
-
-Object.assign(EN,{"Kokį tikslą norėtum pasiekti?":"What goal would you like to reach?","Kodėl šis tikslas tau svarbus dabar?":"Why is this goal important to you now?","Ką norėtum žinoti ar būti nuveikęs, kai tikslą pasieksi?":"What would you like to know or have done when you reach it?","Iki kada norėtum tai pasiekti?":"By when would you like to reach it?","Kiek laiko galėtum skirti šiam planui?":"How much time could you give this plan?","Ką jau esi bandęs ar ištyrinėjęs šia tema?":"What have you already tried or explored?","Kas iš ankstesnės patirties patiko, o kas ne?":"What did you like or dislike before?","Kaip labiausiai norėtum tyrinėti šią temą?":"How would you most like to explore this?","Ar yra kas nors, kas gali apsunkinti planą?":"Is there anything that could make the plan harder?","Ar nori, kad sudaryčiau pirmąjį plano variantą pagal tavo atsakymus?":"Do you want me to draft a first plan from your answers?","Taip, sudaryk planą":"Yes, make a plan","Ne dabar":"Not now","Praleisti":"Skip","Išsaugoti":"Save","Kaip dažnai?":"How often?","Kiek minučių vienu kartu?":"How many minutes at a time?","Atsakymai lieka tavo naršyklėje.":"Your answers stay in your browser.","Kuo remiuosi":"What I'm assuming","Štai kuo remsiuosi. Jei kas netikslu – pataisyk.":"Here's what I'll go on. Fix anything that's off.","Pataisyti":"Edit","Viskas teisinga – sudaryk planą":"All correct – make the plan","Atnaujinti planą":"Update plan","Štai tavo pradinis planas. Jį visada galėsi keisti.":"Here's your starting plan. You can always change it.","Išsaugoti planą":"Save plan","Pataisyti prielaidas":"Edit assumptions","Mano planas":"My plan","Pakeisti atsakymus":"Change answers","Sudaryti planą":"Make a plan","Sudaryk pradinį planą su Stepu":"Make a starting plan with Stepas","Tikslas":"Goal","Svarbu, nes":"Matters because","Pasieksi, kai":"Done when","Terminas":"Deadline","Laikas":"Time","Jau bandei":"Already tried","Patiko / nepatiko":"Liked / disliked","Tyrinėsi":"You'll explore by","Atsižvelgsiu":"I'll keep in mind","Spėju, kad sritis":"My guess for the field","Pirma parodysiu, kuo remiuosi – galėsi pataisyti.":"First I'll show what I'm assuming – you can fix it.","Gali pasirinkti kelis.":"You can pick several.","Gali ir neatsakyti.":"You can skip this.","Spausk kartą – 👍, dar kartą – 👎.":"Tap once for 👍, again for 👎."});
-Object.assign(EN,{"Pavyzdžiui, išsirinkti dalykus kitiems metams arba išsiaiškinti, ar domina dizainas.":"For example, choose subjects for next year or find out if design interests you.","📚 Išsirinkti dalykus kitiems metams":"📚 Choose subjects for next year","🎨 Išsiaiškinti, ar mane domina dizainas":"🎨 Find out if design interests me","🎓 Nuspręsti, kur stoti":"🎓 Decide where to apply","🧭 Suprasti, kas mane domina":"🧭 Understand what interests me","Arba parašyk savo tikslą":"Or write your own goal","Kokį pasirinkimą ar sprendimą jis padėtų priimti?":"What choice or decision would it help you make?","Reikia rinktis dalykus":"I have to choose subjects","Artėja stojimai":"Admissions are coming","Nenoriu rinktis atsitiktinai":"I don't want to choose at random","Tiesiog smalsu":"Just curious","Arba parašyk savais žodžiais":"Or say it in your own words","Taip suprasime, kaip atrodo pasiektas tikslas.":"This shows what a reached goal looks like.","Žinosiu 2–3 man tinkamas sritis":"I'll know 2–3 fields that fit me","Būsiu išbandęs bent vieną veiklą":"I'll have tried at least one activity","Turėsiu pasirinktus dalykus":"I'll have my subjects chosen","Žinosiu, kur noriu stoti":"I'll know where I want to apply","Arba parašyk savo":"Or write your own","Ar ši data susijusi su pasirinkimo ar paraiškos terminu?":"Is this date tied to a choice or application deadline?","Per 2 savaites":"In 2 weeks","Per mėnesį":"In a month","Iki pusmečio pabaigos":"By the end of the semester","Iki vasaros":"By summer","📅 Susiję su pasirinkimo ar paraiškos terminu":"📅 Tied to a choice or application deadline","Kaip dažnai ir kiek minučių vienu kartu būtų patogu?":"How often and how many minutes at a time suit you?","1× per savaitę":"1× a week","2–3× per savaitę":"2–3× a week","Beveik kasdien":"Almost daily","Veiklos, būreliai, projektai ar pokalbiai su žmonėmis.":"Activities, clubs, projects or talks with people.","Būrelis":"Club","Projektas":"Project","Pokalbis su žmogumi":"Talk with someone","Savanorystė ar darbas":"Volunteering or a job","Ieškojau internete":"Searched online","Dar nieko":"Nothing yet","Kas dar? (nebūtina)":"Anything else? (optional)","Dirbti su žmonėmis":"Working with people","Kurti":"Creating","Spręsti užduotis":"Solving problems","Dirbti rankomis":"Working with my hands","Kalbėti prieš kitus":"Speaking in front of others","Dirbti vienam":"Working alone","🛠️ Atlikdamas praktinę veiklą":"🛠️ Doing something hands-on","🗣️ Kalbėdamasis su žmogumi":"🗣️ Talking to a person","🔎 Savarankiškai ieškodamas informacijos":"🔎 Looking things up myself","🎥 Žiūrėdamas trumpus įrašus":"🎥 Watching short videos","⏳ Mažai laiko":"⏳ Little time","🚌 Negaliu nuvykti į veiklas":"🚌 Can't travel to activities","🤔 Nežinau, nuo ko pradėti":"🤔 Don't know where to start","Nieko ypatingo":"Nothing special","🙊 Nenoriu sakyti":"🙊 Prefer not to say","Geras tikslas – nuo jo ir pradėsim.":"Good goal – we'll start there.","Supratau, kodėl tai svarbu.":"Got it, I see why it matters.","Puiku – taip žinosim, kada tikslas pasiektas.":"Great – that's how we'll know it's done.","Užsirašiau datą.":"Date noted.","Pritaikysiu žingsnius prie tavo laiko.":"I'll fit the steps to your time.","Tai, ką jau bandei, nekartosim.":"We won't repeat what you've tried.","Nesiūlysiu to, kas nepatiko.":"I won't suggest what you disliked.","Pirmiausia siūlysiu taip, kaip tau patinka.":"I'll suggest your favourite way first.","Ačiū, atsižvelgsiu.":"Thanks, I'll keep it in mind.","Gerai, tai visiškai normalu.":"Okay, that's completely fine.","Nieko tokio – pradėsim nuo lengvų žingsnių.":"No problem – we'll start with easy steps.","Planas paruoštas – susikurk erdvę, kad jis neprapultų.":"Your plan is ready – create your space so it isn't lost.","Atsakymus išsaugosiu, o planą galėsi sudaryti vėliau.":"I'll keep your answers; you can make the plan later.","Iš tavo pradinio plano":"From your starting plan","Naudoti šį tikslą":"Use this goal","Visi žingsniai atlikti! 🎉":"All steps done! 🎉"});
-PAT.push([/^Klausimas (\d+) iš (\d+)$/,"Question $1 of $2"],[/^Kodėl: (.+)$/,(m,a)=>"Why: "+a],[/^(\d+) iš (\d+) žingsnių$/,"$1 of $2 steps"],[/^(\d+) iš 9 atsakymų – pakanka pradžiai\.$/,"$1 of 9 answers – enough to start."]);
-
 /* ---------- render & events ---------- */
 const TOUR=[[".hello","Labas! Aš Stepas. Čia visada rasi vieną sakinį – ką daryti toliau."],["#field-card","Tavo užduotis. Viena per kartą, apie 2 minutes."],[".tabbar","Kiti skyriai atsirakins palaipsniui. Iki pasimatymo!"]];
 function drawTour(){const st=TOUR[S.tour];const app=$("#app");const ar=app.getBoundingClientRect();
@@ -2903,58 +2725,6 @@ function jump13(id){
  if(id==="home1"){jump("home");S.fhist=[];S.weekTasks=0;S.fidx={};S.field="diz";S.ftried=["diz"];render();return true;}
  return false;}
 
-/* ---------- v14 actions: tikslo klausimai ir pradinis planas ---------- */
-function gqSaveTxt(){const el=$("#gq-t");if(el&&S.screen==="gq")gqGet(gqCur().k).t=el.value.trim();}
-fresh=(f=>function(){return Object.assign(f(),{gq:{},gi:0,gret:null,gqR:-1,gpMade:false,gpDone:{},gpFrom:null,sugGoal:null});})(fresh);
-Object.assign(ACT,{
- gqStart(){if(!S.gq)S.gq={};S.gi=0;S.gret=null;S.gpFrom=null;S.gqR=-1;go("gq");},
- gqNext(){gqSaveTxt();const Q=gqCur();if(Q.req&&!gqOk(Q)){toast("Pasirink atsakymą arba parašyk savo.");return;}S.gqR=-1;
-   if(S.gret){const r=S.gret;S.gret=null;go(r);return;}S.gi=(S.gi||0)+1;render();},
- gqBack(){gqSaveTxt();S.gqR=-1;if(S.gret){const r=S.gret;S.gret=null;go(r);return;}if(!S.gi){go(S.gpFrom||"welcome");return;}S.gi--;render();},
- gqMake(){go("gassume");},
- gqSkip(){if(S.gpFrom){go(S.gpFrom);return;}go("register");},
- gaBack(){S.gi=GQS.length-1;S.gqR=-1;go("gq");},
- gpMake(){S.gpMade=true;S.gpDone=S.gpDone||{};if(S.gpFrom){S.gpFrom=null;go("myplan");toast("Planas atnaujintas.");return;}go("gplan");},
- gpBack(){go("gassume");},
- gpSave(){go("register");},
- gpEdit(){S.gpFrom="myplan";go("gassume");},
- gpStartApp(){S.gpFrom="myplan";S.gi=0;S.gret=null;S.gqR=-1;go("gq");},
- useGqGoal(){const d=gqDeadline().d;const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-   S.goalBase={text:gqVal("goal"),date:iso,own:true};S.goalWhy="";go("goalClar");}
-});
-document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".phone"))return;const d=t.dataset;const stop=()=>e.stopImmediatePropagation();
- if(d.gq!=null&&S.screen==="gq"){stop();gqSaveTxt();const Q=gqCur();const a=gqGet(Q.k);const o=Q.o[+d.gq];if(!o)return;
-   if(Q.tri){if(a.l.includes(o)){a.l=a.l.filter(x=>x!==o);a.d.push(o);}else if(a.d.includes(o))a.d=a.d.filter(x=>x!==o);else a.l.push(o);}
-   else if(Q.multi){const ex=Q.ex||[];if(a.c.includes(o))a.c=a.c.filter(x=>x!==o);else a.c=ex.includes(o)?[o]:a.c.filter(x=>!ex.includes(x)).concat([o]);}
-   else{a.c=a.c[0]===o?[]:[o];if(a.c.length)a.t="";}
-   S.gqR=S.gi||0;render();return;}
- if(d.gq2!=null&&S.screen==="gq"){stop();gqSaveTxt();const a=gqGet("time");a.c2=GQS[4].o2[+d.gq2];S.gqR=S.gi||0;render();return;}
- if(d.gqdl!=null&&S.screen==="gq"){stop();gqSaveTxt();const a=gqGet("when");a.dl=!a.dl;render();return;}
- if(d.gfix!=null&&S.screen==="gassume"){stop();S.gret="gassume";S.gi=+d.gfix;S.gqR=-1;go("gq");return;}
- if(d.gstep!=null&&S.screen==="myplan"){stop();S.gpDone=S.gpDone||{};S.gpDone[d.gstep]=!S.gpDone[d.gstep];render();return;}
-},true);
-document.addEventListener("input",e=>{if(e.target.id!=="gq-t"||S.screen!=="gq")return;const Q=gqCur();const a=gqGet(Q.k);a.t=e.target.value;
- if(a.t.trim()&&!Q.multi&&a.c.length){a.c=[];document.querySelectorAll(".gqo.on[data-gq]").forEach(b=>{b.classList.remove("on");b.setAttribute("aria-pressed","false");});}
- const b=$("#gq-next");if(b){b.disabled=!!(Q.req&&!gqOk(Q));if(!S.gret)b.textContent=!Q.req&&!gqHas(Q)?"Praleisti":"Tęsti";}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="gq-t"){e.preventDefault();const b=$("#gq-next");if(b&&!b.disabled)ACT.gqNext();}});
-
-function seedGq(n){S.gq={goal:{c:["🎨 Išsiaiškinti, ar mane domina dizainas"]},why:{c:["Reikia rinktis dalykus"]},done:{c:["Būsiu išbandęs bent vieną veiklą"]},when:{c:["Per mėnesį"],dl:true},time:{c:["2–3× per savaitę"],c2:"20 min."},
- tried:{c:["Būrelis"]},likes:{l:["Kurti"],d:["Kalbėti prieš kitus"]},how:{c:["🛠️ Atlikdamas praktinę veiklą","🎥 Žiūrėdamas trumpus įrašus"]},hard:{c:["🚌 Negaliu nuvykti į veiklas"]}};
- if(n!=null)GQS.slice(n).forEach(Q=>{delete S.gq[Q.k];});S.gret=null;S.gpFrom=null;S.gqR=-1;}
-function jump14(id){
- const pre=()=>{const l=S.lang;Object.assign(S,fresh());S.lang=l;};
- if(id==="gq1"){pre();S.gi=0;go("gq");return true;}
- if(id==="gq5"){pre();seedGq(4);S.gi=4;go("gq");return true;}
- if(id==="gq7"){pre();seedGq(7);S.gi=6;S.gqR=6;go("gq");return true;}
- if(id==="gq10"){pre();seedGq();S.gi=9;go("gq");return true;}
- if(id==="gassume"){pre();seedGq();go("gassume");return true;}
- if(id==="gplan"){pre();seedGq();S.gpMade=true;go("gplan");return true;}
- if(id==="register"){pre();seedGq();S.gpMade=true;S.screen="register";render();return true;}
- if(id==="home1"){jump13("home1");seedGq();S.gpMade=true;S.gpDone={};render();return true;}
- if(id==="myplan"){jump("home");seedGq();S.gpMade=true;S.gpDone={};S.gameDone=true;go("myplan");return true;}
- return false;}
-window.__gpSteps=gpSteps;
-
 document.addEventListener("click",e=>{
  const t=e.target.closest("button,a[data-act]");if(!t||!t.closest(".phone,#jump"))return;
  if(t.dataset.tour){const v=t.dataset.tour;if(v==="next"){S.tour++;render();}else{S.tour=null;S.tourDone=true;if(v==="end"){go(afterTour());}else render();}return;}
@@ -2982,8 +2752,8 @@ document.addEventListener("submit",e=>{
  if(e.target.id==="replyForm"){e.preventDefault();const v=$("#replyIn").value.trim();if(!v)return;const th=S.threads.find(x=>x.id===e.target.dataset.id);th.msgs.push({me:true,t:v,time:"Dabar"});if(th.id==="mine"&&S.myMsgs.length)S.myMsgs[0].reply=v;render();const c=$("#chat");if(c)c.scrollTop=c.scrollHeight;return;}
  if(e.target.id!=="chatForm")return;e.preventDefault();const v=$("#chatIn").value;send(v);});
 
-const JUMPS=[["#","Pirmoji patirtis"],["welcome","1. Pasisveikinimas"],["gq1","2. Stepo klausimai: tikslas"],["gq5","2. Klausimas: laikas"],["gq7","2. Patiko / nepatiko"],["gq10","2. Ar sudaryti planą?"],["gassume","3. Prielaidos (galima pataisyti)"],["gplan","3. Pradinis planas"],["register","4. Registracija"],["setup","5. Klasė"],["setupPicked","5. Klasė: Stepo reakcija"],["privacy","6. Privatumas"],["game","7. Pažintis – 5 klausimai"],["gamePicked","7. Pasirinktas atsakymas"],["gameRes","8. Rezultatas"],["intro","9. Trumpas turas"],["home1","10. Pradžios ekranas"],
- ["#","Pradžia (1-a diena)"],["home","Pradžia"],["myplan","Mano planas"],["g10_ftask_sit","Užduotis"],["g10_ftask_check","Ar dar patinka?"],["timeSkip","Prasukti laiką (+1 diena)"],["cards","Profesijų kortelės"],["cardsRes","Kortelių rezultatas"],["voices","Žmonių balsai (60 s)"],["chat","Stepas"],["chatAI","Stepas su tikru DI"],["profile","Profilis"],["parents","Tėvams"],
+const JUMPS=[["#","Pirmoji patirtis"],["welcome","1. Pasisveikinimas"],["register","2. Registracija"],["setup","3. Klasė"],["setupPicked","3. Klasė: Stepo reakcija"],["privacy","4. Privatumas"],["game","5. Pažintis – 5 klausimai"],["gamePicked","5. Pasirinktas atsakymas"],["gameRes","6. Rezultatas"],["intro","7. Trumpas turas"],["home1","8. Pirminis pradžios ekranas"],
+ ["#","Pradžia (1-a diena)"],["home","Pradžia"],["g10_ftask_sit","Užduotis"],["g10_ftask_check","Ar dar patinka?"],["timeSkip","Prasukti laiką (+1 diena)"],["cards","Profesijų kortelės"],["cardsRes","Kortelių rezultatas"],["voices","Žmonių balsai (60 s)"],["chat","Stepas"],["chatAI","Stepas su tikru DI"],["profile","Profilis"],["parents","Tėvams"],
  ["#","Atsirakina po 3 užduočių"],["g10_mini","Mini testas"],["g10_goal","Didysis tikslas"],["g10_goalClar","Stepas tikslina tikslą"],["plan","Mano kelias"],["g10_about","Apie mane (4 stulpeliai)"],["g10_results","Ką supratau"],["g10_field","Mano sritis"],["g11_acts","Veiklos gyvai"],
  ["#","Atsirakina po realaus iššūkio"],["g10_ftask_chal","Realus iššūkis"],["folio","Aplankas"],["progress","Ženkliukai"],
  ["#","🌱 10 klasė"],["g10_subjects","Dalykai (A ar B)"],["g10_studies","Profesinės mokyklos"],["g10_pinst","Profesinė mokykla"],
@@ -2993,7 +2763,7 @@ const JUMPS=[["#","Pirmoji patirtis"],["welcome","1. Pasisveikinimas"],["gq1","2
  ["#","Karjeros specialistas"],["sLogin","Prisijungimas"],["sHome","Apžvalga"],["sLesson","Paruošta pamoka"],["sPupils","Mokiniai"],["sPupil","Mokinio profilis"]];
 $("#jump").innerHTML=JUMPS.map(j=>j[0]==="#"?'<p class="label" style="margin:10px 0 2px 10px">'+j[1]+'</p>':'<button type="button" data-j="'+j[0]+'">'+j[1]+'</button>').join("");
 function jump(id){
- closeSheet();S.tour=null;if(jump14(id))return;if(jump13(id))return;if(jump12(id))return;if(jump11(id))return;if(jump10(id))return;if(jump7(id))return;
+ closeSheet();S.tour=null;if(jump13(id))return;if(jump12(id))return;if(jump11(id))return;if(jump10(id))return;if(jump7(id))return;
  const specScreens=["sLogin","sHome","sCons","sMsgs","sPupils","sPupil","sCal"];
  if(specScreens.includes(id)){ if(id==="sLogin"){S.role="student";go("sLogin");return;} S.role="spec";
    if(id==="sCal"){S.efilter="Visi";go("calendar");return;} if(id==="sPupil"){go("sPupil",{id:0});return;} go(id);return;}
