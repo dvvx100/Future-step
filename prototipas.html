@@ -2619,7 +2619,7 @@ const LT_MS=["Sau","Vas","Kov","Bal","Geg","Bir","Lie","Rgp","Rgs","Spa","Lap","
 function todayLT(){const d=new Date();return LT_WD[d.getDay()]+", "+LT_MG[d.getMonth()]+" "+d.getDate()+" d.";}
 function ptsWord(n){const a=n%10,b=n%100;return n+" "+(a===1&&b!==11?"taškas":(a>=2&&a<=9&&(b<12||b>19))?"taškai":"taškų");}
 function ptsPill(){return '<span class="pts17">'+ICON.star+ptsWord(S.points||0)+'</span>';}
-function greet17(){const n=nm();const fem=/[aė]$/i.test(n.trim());const back=doneFieldTasks()>0||(S.sess||1)>1;
+function greet17(){const n=nm();const fem=/[aė]$/i.test(n.trim());const back=(S.sess||1)>1;
  return back?(fem?"Sveika sugrįžusi!":"Sveikas sugrįžęs!"):"Labas, "+esc(n)+"!";}
 const F_GEN={med:"Medicinos",psi:"Psichologijos",it:"IT",inz:"Inžinerijos",vers:"Verslo",diz:"Dizaino",teis:"Teisės",bio:"Biologijos",sport:"Sporto",kulin:"Kulinarijos",vet:"Veterinarijos"};
 const short=(s,n)=>{s=String(s||"");return s.length>n?s.slice(0,n-1).trim()+"…":s;};
